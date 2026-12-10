@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Posada Perrona TV 2026</title>
+
+  <style>
+
+    /* ========================================
+       CONFIGURACIÓN VISUAL
+    ======================================== */
+
+    :root {
+      --fondo: #0c0c0c;
+      --panel: #151515;
+      --borde: #39352c;
+      --dorado: #dfc28a;
+      --texto: #f5f5f5;
+      --secundario: #999;
+      --anuncio: #591c24;
+      --spotify: #1ed760;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Arial, sans-serif;
+      transition: background .4s;
+    }
+
+    body.verde {
+      --fondo: #081710;
+      --panel: #10251b;
+      --borde: #344b3c;
+      --anuncio: #254332;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* ========================================
+       ESTRUCTURA PRINCIPAL
+    ======================================== */
+
+    .pantalla {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 2vh 1.5vw;
+      gap: 1.7vh;
+    }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marca h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(25px, 4vh, 65px);
+      color: var(--dorado);
+      font-weight: normal;
+    }
+
+    .marca p {
+      margin: 7px 0 0;
+      color: var(--secundario);
+      font-size: 1.2vh;
+      letter-spacing: 4px;
+    }
+
+    .reloj {
+      text-align: right;
+    }
+
+    #hora {
+      font-size: 3.5vh;
+      font-weight: bold;
+    }
+
+    #fecha {
+      color: var(--secundario);
+      font-size: 1.3vh;
+      margin-top: 6px;
+      text-transform: capitalize;
+    }
+
+    .contenido {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 1.4vw;
+      flex: 1;
+      min-height: 0;
+      transition: grid-template-columns .4s ease;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      transition: background .4s;
+    }
+
+    .panel-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1.5vh 1.2vw;
+      color: var(--dorado);
+      font-size: 1.8vh;
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       YOUTUBE
+    ======================================== */
+
+    .youtube-logo {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: #ff0033;
+      color: white;
+      width: 34px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .reproductor {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #000;
+    }
+
+    #player {
+      width: 100%;
+      height: 100%;
+    }
+
+    .espera {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--secundario);
+      background: #090909;
+      pointer-events: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .play-icon {
+      color: var(--dorado);
+      font-size: 6vh;
+    }
+
+    /* ========================================
+       SPOTIFY
+    ======================================== */
+
+    .spotify-logo {
+      width: 3vh;
+      height: 3vh;
+      flex-shrink: 0;
+    }
+
+    .spotify-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 2vh 1.4vw;
+      gap: 1.5vh;
+      background: #121212;
+      overflow: hidden;
+    }
+
+    .spotify-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .spotify-etiqueta {
+      color: var(--spotify);
+      font-size: 1.4vh;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .ecualizador {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 2vh;
+    }
+
+    .ecualizador span {
+      width: 3px;
+      height: 25%;
+      background: var(--spotify);
+      border-radius: 2px;
+    }
+
+    .ecualizador.activo span {
+      animation: ecualizador .8s
+                 ease-in-out infinite alternate;
+    }
+
+    .ecualizador span:nth-child(2) {
+      animation-delay: -.3s;
+    }
+
+    .ecualizador span:nth-child(3) {
+      animation-delay: -.6s;
+    }
+
+    .ecualizador span:nth-child(4) {
+      animation-delay: -.2s;
+    }
+
+    @keyframes ecualizador {
+      from { height: 20%; }
+      to { height: 100%; }
+    }
+
+    .spotify-actual {
+      display: flex;
+      align-items: center;
+      gap: 1.3vw;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .spotify-portada {
+      width: 35%;
+      max-height: 22vh;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #202020;
+      border-radius: 8px;
+      flex-shrink: 0;
+      visibility: hidden;
+    }
+
+    .spotify-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spotify-cancion {
+      font-size: clamp(17px, 2.8vh, 42px);
+      font-weight: bold;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .spotify-artista {
+      color: #b3b3b3;
+      font-size: 1.9vh;
+      margin-top: 8px;
+    }
+
+    .spotify-album {
+      color: #888;
+      font-size: 1.5vh;
+      margin-top: 6px;
+    }
+
+    .desplazable {
+      overflow: hidden;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .desplazable span {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .desplazable.mover span {
+      animation: desplazar
+                 var(--duracion, 10s)
+                 linear infinite;
+    }
+
+    @keyframes desplazar {
+      0%, 15% {
+        transform: translateX(0);
+      }
+      75%, 90% {
+        transform: translateX(
+          var(--distancia, 0px)
+        );
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .spotify-progreso {
+      width: 100%;
+      height: 5px;
+      background: #353535;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .spotify-barra {
+      width: 0;
+      height: 100%;
+      background: var(--spotify);
+      border-radius: 10px;
+      transition: width .5s linear;
+    }
+
+    .spotify-tiempos {
+      display: flex;
+      justify-content: space-between;
+      color: #999;
+      font-size: 1.4vh;
+      margin-top: 7px;
+    }
+
+    .spotify-separador {
+      height: 1px;
+      background: #303030;
+      flex-shrink: 0;
+    }
+
+    .spotify-fila-titulo {
+      color: #b3b3b3;
+      font-size: 1.5vh;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .spotify-fila {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: .6vh;
+      overflow: hidden;
+    }
+
+    .spotify-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .spotify-numero {
+      width: 20px;
+      color: #777;
+      font-size: 1.5vh;
+      flex-shrink: 0;
+    }
+
+    .spotify-miniatura {
+      height: 4.5vh;
+      max-height: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .spotify-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spotify-item-nombre {
+      font-size: 1.8vh;
+    }
+
+    .spotify-item-artista {
+      color: #999;
+      font-size: 1.4vh;
+      margin-top: 3px;
+    }
+
+    .spotify-item-duracion {
+      color: #999;
+      font-size: 1.4vh;
+      flex-shrink: 0;
+    }
+
+    .spotify-estado {
+      color: var(--spotify);
+      font-size: 1.3vh;
+      flex-shrink: 0;
+    }
+
+    .cambio-cancion {
+      animation: entrada .5s ease;
+    }
+
+    @keyframes entrada {
+      from {
+        opacity: .25;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================
+       ÁLBUM EN VIVO
+    ======================================== */
+
+    .album {
+      flex: 1;
+      min-height: 0;
+      background: #090909;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #foto {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .fundido-album { animation: fundidoAlbum .8s ease; }
+    @keyframes fundidoAlbum { from { opacity: .15; } to { opacity: 1; } }
+
+    .album-vacio {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .album-icono {
+      font-size: 6vh;
+      margin-bottom: 20px;
+    }
+
+    .album-vacio h2 {
+      font-size: 2vh;
+      font-weight: normal;
+      color: var(--dorado);
+    }
+
+    .album-vacio p {
+      color: var(--secundario);
+      font-size: 1.3vh;
+    }
+
+    .album-estado {
+      padding: 1.5vh;
+      text-align: center;
+      color: var(--secundario);
+      font-size: 1.2vh;
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       ANUNCIOS
+    ======================================== */
+
+    .anuncio {
+      background: var(--anuncio);
+      border: 1px solid #806447;
+      border-radius: 18px;
+      min-height: 12vh;
+      max-height: 23vh;
+      padding: 1.8vh 3vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2vw;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: background .4s;
+    }
+
+    .anuncio-icono {
+      font-size: 5vh;
+      flex-shrink: 0;
+    }
+
+    .anuncio-texto {
+      min-width: 0;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    #anuncioSubtitulo {
+      color: var(--dorado);
+      font-size: 1.3vh;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    #anuncioTitulo {
+      font-family: Georgia, serif;
+      font-size: 4vh;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    /* ========================================
+       PIE DE PÁGINA
+    ======================================== */
+
+    .pie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--secundario);
+      font-size: 1.1vh;
+      flex-shrink: 0;
+    }
+
+    .conexion {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #777;
+    }
+
+    .punto.activo {
+      background: #42bd78;
+      box-shadow: 0 0 8px #42bd78;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  .zoom-album { animation: zoomAlbum .8s ease; }
+.desplazamiento-album { animation: desplazarAlbum .8s ease; }
+@keyframes zoomAlbum { from { opacity:.4; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+@keyframes desplazarAlbum { from { opacity:.4; transform:translateX(3%); } to { opacity:1; transform:translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .zoom-album,.desplazamiento-album,.fundido-album { animation:none!important; } }
+</style>
+
+<style>#avisoCompleto10{position:fixed;inset:0;z-index:10000;background:#15110d;color:#f5e3b9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7vw;overflow-wrap:anywhere;pointer-events:none}#avisoCompleto10[hidden],#qrTV10[hidden]{display:none!important}#avisoCompleto10.emergencia10{background:#681b24;color:white}#avisoCompleto10 h1{font-size:clamp(32px,6vw,110px);margin:0 0 24px}#avisoCompleto10 p{font-size:clamp(20px,3vw,60px);margin:0}#qrTV10{position:fixed;bottom:12vh;z-index:9999;background:white;color:#111;padding:8px;border-radius:8px;text-align:center;font: bold 12px Arial;box-shadow:0 3px 20px #0008}#qrTV10 canvas{display:block;margin:auto;image-rendering:pixelated}</style>
+<style>#video10[hidden],#pantalla10[hidden]{display:none!important}#video10{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808;z-index:3}#pantalla10{position:fixed;inset:0;z-index:80;background:#101010;color:var(--dorado,#dfc28a);display:grid;place-items:center;text-align:center;font-size:5vw;padding:8vw;pointer-events:none}#efectos10{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}#efectos10 span{position:absolute;top:-5vh;animation:caer10 linear infinite}@keyframes caer10{to{transform:translateY(110vh)}}.album{position:relative}</style><style>#escena12[hidden]{display:none!important}#escena12{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;gap:5vw;padding:6vw;box-sizing:border-box;color:#fff4d8;background:radial-gradient(ellipse at 20% 10%,var(--luz),transparent 48%),radial-gradient(ellipse at 90% 90%,var(--luz),transparent 45%),var(--fondo);overflow:hidden;pointer-events:none;font-family:Georgia,serif}#escena12:before{content:'';position:absolute;inset:2vw;border:1px solid #d9b66c88;pointer-events:none}#escena12 .cuerpo12{flex:1;min-width:0;text-align:center;z-index:1;overflow-wrap:anywhere}#escena12 .marca12{font:600 1.5vw Arial;letter-spacing:.3em;color:#e5c17b}#escena12 h1{font-size:clamp(32px,6vw,110px);line-height:1.08;margin:3vh 0;color:#ffe6af}#escena12 p{font-size:clamp(20px,2.6vw,48px);margin:0}#escena12 .qr12{flex:none;width:min(26vw,420px);text-align:center;z-index:1;font:600 clamp(16px,1.8vw,34px)/1.25 Arial;color:#fff4d8}#escena12 .qr12[hidden]{display:none}#escena12 canvas{display:block;background:white;margin:0 auto 2vh;max-width:100%;height:auto;image-rendering:pixelated;border:8px solid white;box-sizing:border-box}#escena12 .destellos12{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(circle,#ffe2a0 1px,transparent 3px),radial-gradient(circle,#fff1c9 1px,transparent 4px);background-size:83px 91px,137px 149px;animation:brillo12 8s ease-in-out infinite alternate;pointer-events:none}#escena12.entrada12 .cuerpo12,#escena12.entrada12 .qr12{animation:entrada12 .8s ease-out both}@keyframes entrada12{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes brillo12{from{opacity:.2}to{opacity:.65}}#escenaCuenta12{margin-top:3vh;font:600 3vw Arial;color:#e5c17b}@media(prefers-reduced-motion:reduce){#escena12 *{animation:none!important}}</style><style>#distintivo13{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:3px 14px;color:#f5d58e;background:#101713;font:600 clamp(16px,1.6vw,30px) Georgia,serif;flex-shrink:0}#distintivo13[hidden]{display:none!important}#distintivo13.especial13{justify-content:center}#distintivo13 .estrella13{font-size:1.5em;color:#efc76b;text-shadow:0 0 10px #c99b50}#distintivo13 .marca13{font-style:italic}#distintivo13 .anio13{margin-left:auto;font-variant-numeric:tabular-nums}#distintivo13:not([hidden]){animation:distintivoEntrada13 .45s ease-out}@keyframes distintivoEntrada13{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){#distintivo13{animation:none!important}}</style><style>
+#escena12{isolation:isolate;flex-direction:column;gap:3vh;padding:8vh 9vw;background:radial-gradient(ellipse at 50% 0%,var(--luz),transparent 65%),linear-gradient(145deg,var(--fondo),#08090b);}
+#escena12:before{inset:3vh 2vw;border:3px double #d8b56e99;box-shadow:inset 0 0 60px #0005;z-index:0}
+#escena12:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,transparent 45%,#0008);z-index:-1}
+#escena12 .cuerpo12{flex:0 1 auto;width:100%;order:0}
+#escena12 .marca12{font-size:clamp(12px,1.3vw,26px);letter-spacing:.45em}
+#escena12 h1{font-size:clamp(30px,5.4vw,150px);font-weight:normal;text-shadow:0 4px 30px #0009;margin:2vh 0}
+#escena12 p{font-size:clamp(18px,2vw,52px);color:#fff4df}
+#escena12 .qr12{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1vh 2vw;width:min(65vw,1200px);padding:1.5vh 2vw;border:1px solid #d8b56e88;border-radius:18px;background:#080d10bb;box-shadow:0 12px 40px #0005;font-size:clamp(15px,1.7vw,42px);text-align:left;order:2!important}
+#escena12 .qr12[hidden]{display:none!important}
+#escena12 .qr12 canvas{grid-row:1/3;max-width:24vw;max-height:27vh;object-fit:contain;margin:0;border:0;border-radius:4px}
+#escena12 .qr12[data-lado="derecha"]{grid-template-columns:1fr auto}#escena12 .qr12[data-lado="derecha"] canvas{grid-column:2}#escena12 .qr12 small{font-weight:normal;color:#e2d5bc;font-size:.65em}
+#escena12 .adorno13{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.65;background-repeat:no-repeat;background-position:center;background-size:cover}
+#escena12 .destellos12{z-index:-1;opacity:.35}
+#escena12 .adorno13 svg{width:100%;height:100%}
+#escena12[data-tema="fiesta"] .adorno13{animation:brillo12 4s ease-in-out infinite alternate}
+#escena12[data-tema="descanso"] .destellos12{animation-duration:16s}
+@media(prefers-reduced-motion:reduce){#escena12 .adorno13{animation:none!important}}
+</style><style>#escena12 .adorno13[hidden],#escena12 .destellos12[hidden]{display:none!important}#escena12:not(.fondoPropio13):after{background:rgba(0,0,0,var(--osc13,0))}#escena12.fondoPropio13:after{background:none}#escena12 .cuerpo12{width:100%}</style>
+</head>
+
+<body><div id="escena12" hidden><div class="destellos12"></div><div class="adorno13" id="adornoEsc13" aria-hidden="true"></div><div class="cuerpo12"><div class="marca12">POSADA PERRONA 2026</div><h1 id="escenaTitulo12"></h1><p id="escenaSub12"></p><div id="escenaCuenta12"></div></div><div class="qr12" id="escenaQR12"><canvas id="escenaCanvas12"></canvas><div id="escenaTexto12"></div><small>Escanea con tu celular</small></div></div><div id="pantalla10" hidden></div><div id="efectos10"></div><img id="logo10" hidden style="position:fixed;top:1vh;left:1vw;max-width:8vw;max-height:8vh;z-index:60">
+
+  <main class="pantalla">
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+      <div class="marca">
+        <h1>Posada Perrona</h1>
+        <p>NAVIDAD · 2026</p>
+      </div>
+
+      <div class="reloj">
+        <div id="hora">00:00</div>
+        <div id="fecha"></div>
+      </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <section id="contenido"
+             class="contenido">
+
+      <!-- MULTIMEDIA -->
+
+      <article id="panelMultimedia"
+               class="panel">
+
+        <div class="panel-titulo">
+
+          <span id="logoYoutube"
+                class="youtube-logo oculto">
+            ▶
+          </span>
+
+          <svg id="logoSpotify"
+               class="spotify-logo"
+               viewBox="0 0 24 24">
+
+            <circle cx="12" cy="12"
+                    r="12" fill="#1ed760"/>
+
+            <path d="M5 9 Q12 5 19 10
+                     M6 13 Q12 9 18 13
+                     M8 16 Q12 13 16 16"
+                  stroke="#121212"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+          </svg>
+
+          <span id="tituloMultimedia">
+            Spotify
+          </span>
+
+        </div>
+
+
+        <!-- YOUTUBE -->
+
+        <div id="youtubePanel"
+             class="reproductor oculto">
+
+          <div id="player"></div>
+
+          <div id="esperaYoutube"
+               class="espera">
+
+            <div class="play-icon">▶</div>
+
+            <p id="mensajeYoutube">
+              Esperando reproducción
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- SPOTIFY -->
+
+        <div id="spotifyPanel"
+             class="spotify-panel">
+
+          <div class="spotify-cabecera">
+
+            <div class="spotify-etiqueta">
+              SONANDO AHORA
+            </div>
+
+            <div id="ecualizador"
+                 class="ecualizador">
+
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+
+            </div>
+
+          </div>
+
+          <div id="spotifyActual"
+               class="spotify-actual">
+
+            <img id="spotifyPortada"
+                 class="spotify-portada"
+                 alt="Portada del álbum">
+
+            <div class="spotify-info">
+
+              <div id="spotifyCancion"
+                   class="spotify-cancion">
+                Esperando reproducción
+              </div>
+
+              <div id="spotifyArtista"
+                   class="spotify-artista desplazable">
+                <span></span>
+              </div>
+
+              <div id="spotifyAlbum"
+                   class="spotify-album desplazable">
+                <span></span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="spotify-progreso">
+
+              <div id="spotifyBarra"
+                   class="spotify-barra">
+              </div>
+
+            </div>
+
+            <div class="spotify-tiempos">
+
+              <span id="spotifyTiempo">
+                0:00
+              </span>
+
+              <span id="spotifyDuracion">
+                0:00
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="spotify-separador"></div>
+
+          <div class="spotify-fila-titulo">
+            A CONTINUACIÓN
+          </div>
+
+          <div id="spotifyFila"
+               class="spotify-fila">
+            Esperando canciones...
+          </div>
+
+          <div id="spotifyEstado"
+               class="spotify-estado">
+            Conectando con Spotify...
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- ÁLBUM -->
+
+      <article id="panelAlbum"
+               class="panel">
+
+        <div class="panel-titulo">
+          📷 Álbum en vivo
+        </div>
+
+        <div class="album">
+
+          <video id="video10" hidden playsinline preload="none"></video><img id="foto"
+               alt="Fotografía de la posada">
+
+          <div id="albumVacio"
+               class="album-vacio">
+
+            <div class="album-icono">
+              📸
+            </div>
+
+            <h2>Los mejores momentos</h2>
+
+            <p>
+              Aquí aparecerán las fotografías
+              de la posada.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div id="distintivo13" hidden></div>
+        <div id="albumEstado"
+             class="album-estado">
+
+          Álbum de la Posada Perrona 2026
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ANUNCIO -->
+
+    <section id="anuncio"
+             class="anuncio">
+
+      <div id="anuncioIcono"
+           class="anuncio-icono">
+        🥂
+      </div>
+
+      <div class="anuncio-texto">
+
+        <div id="anuncioSubtitulo">
+          Próxima actividad
+        </div>
+
+        <h2 id="anuncioTitulo">
+          El brindis
+        </h2>
+
+      </div>
+
+    </section>
+
+
+    <!-- PIE -->
+
+    <footer class="pie">
+
+      <div class="conexion">
+
+        <div id="puntoEstado"
+             class="punto">
+        </div>
+
+        <span id="estadoConexion">
+          Conectando...
+        </span>
+
+      </div>
+
+      <span>
+        POSADA PERRONA TV · 2026
+      </span>
+
+    </footer>
+
+  </main>
+
+
+  <div id="avisoCompleto10" hidden><h1 id="avisoTitulo10"></h1><p id="avisoMensaje10"></p></div><div id="qrTV10" hidden><canvas id="qrCanvas10"></canvas><div>Escanea para participar</div></div>
+<script>
+// Adaptador GitHub / Cloudflare para las llamadas originales.
+const posadaAPI = (() => {
+  const url = 'https://posada-perrona-tv-api.mateo10loza.workers.dev';
+  const key = 'posada_tv_session_v2';
+  let token = sessionStorage.getItem(key);
+  let vencida = false;
+  function salir() {
+    if (vencida) return;
+    vencida = true;
+    sessionStorage.removeItem(key);
+    location.replace('./index.html');
+  }
+  if (!token) salir();
+  async function solicitar(ruta, opciones = {}) {
+    if (vencida || !token) throw new Error('Sesión no disponible');
+    const c = new AbortController();
+    const timer = setTimeout(() => c.abort(), 35000);
+    try {
+      const r = await fetch(url + ruta, {...opciones, headers: {'Content-Type':'application/json', Authorization:'Bearer '+token}, cache:'no-store', credentials:'omit', redirect:'error', signal:c.signal});
+      if (r.status === 401) { salir(); throw new Error('Sesión expirada'); }
+      const d = await r.json();
+      if (!r.ok || d.ok !== true) throw new Error(d.error || 'Error HTTP '+r.status);
+      return d;
+    } finally { clearTimeout(timer); }
+  }
+  const lista = new Set(['obtenerConfiguracion','obtenerSpotifyTV','publicarEstadoAlbumTV','obtenerComandoAlbumTV','obtenerAlbumTV','obtenerAvisoActivoTV','publicarEstadoYoutube131']);
+  const listo = token ? solicitar('/sesion').then(d => { if (d.rol !== 'admin' || d.autenticado !== true) { salir(); throw new Error('Acceso no autorizado'); } return true; }).catch(e => { if (!vencida) { alert('No se pudo verificar la sesión: '+e.message); location.replace('./index.html'); } return false; }) : Promise.resolve(false);
+  function cadena(exito, fallo) {
+    return new Proxy({}, {get(_, nombre) {
+      if (nombre === 'withSuccessHandler') return fn => cadena(fn, fallo);
+      if (nombre === 'withFailureHandler') return fn => cadena(exito, fn);
+      if (!lista.has(nombre)) return undefined;
+      return (...args) => {
+        listo.then(async autorizado => {
+          if (!autorizado) throw new Error('Acceso no autorizado');
+          const d = await solicitar('/api', {method:'POST', body:JSON.stringify({accion:nombre,args})});
+          if (d.accion !== nombre || !Object.prototype.hasOwnProperty.call(d,'resultado')) throw new Error('Respuesta incompleta');
+          return d.resultado;
+        }).then(d => { if (exito) exito(d); }).catch(e => { if (fallo) fallo(e); else console.error('Error de operación:', nombre, e.message); });
+      };
+    }});
+  }
+  return {get run() { return cadena(); }};
+})();
+</script>
+<script>
+
+    /* ========================================
+       VARIABLES GENERALES
+    ======================================== */
+
+    let configuracion = {};
+    let modoActual = "";
+    let configuracionActiva = false;
+
+    let reproductorYT = null;
+    let youtubeListo = false;
+    let youtubeCargando = false;
+    let videoActual = "";
+    let ultimoComandoYT = "";
+
+    let spotifyDatos = null;
+    let spotifyRecibido = 0;
+    let spotifyConsultaActiva = false;
+    let spotifyTemporizador = null;
+    let spotifyGeneracion = 0;
+    let firmaFilaSpotify = "";
+    let firmaCancionSpotify = "";
+
+    let firmaAnuncio = "";
+    let temporizadorTextos = null;
+
+    /* ========================================
+       FUNCIONES AUXILIARES
+    ======================================== */
+
+    function elemento(id) {
+      return document.getElementById(id);
+    }
+
+    function texto(id, valor) {
+
+      const nodo = elemento(id);
+
+      const nuevo = String(valor ?? "");
+
+      if (nodo.textContent !== nuevo) {
+        nodo.textContent = nuevo;
+      }
+
+    }
+
+    function formatoTiempo(ms) {
+
+      const segundos = Math.floor(
+        Math.max(0, Number(ms) || 0) / 1000
+      );
+
+      return Math.floor(segundos / 60) +
+        ":" +
+        String(segundos % 60)
+          .padStart(2, "0");
+
+    }
+
+    function asignarImagen(img, url) {
+
+      if (url) {
+
+        if (img.getAttribute("src") !== url) {
+          img.src = url;
+        }
+
+        img.style.visibility = "visible";
+
+      } else {
+
+        img.removeAttribute("src");
+        img.style.visibility = "hidden";
+
+      }
+
+    }
+
+    /* ========================================
+       TEXTOS DESPLAZABLES
+    ======================================== */
+
+    function textoDesplazable(id, valor) {
+
+      const nodo = elemento(id);
+      const interior = nodo.querySelector("span");
+
+      const nuevo = String(valor ?? "");
+
+      if (interior.textContent !== nuevo) {
+        interior.textContent = nuevo;
+      }
+
+    }
+
+    function crearTextoDesplazable(clase, valor) {
+
+      const nodo = document.createElement("div");
+
+      nodo.className = clase + " desplazable";
+
+      const interior =
+        document.createElement("span");
+
+      interior.textContent = valor || "";
+
+      nodo.appendChild(interior);
+
+      return nodo;
+
+    }
+
+    function revisarTextos() {
+
+      document.querySelectorAll(".desplazable")
+        .forEach(function(nodo) {
+
+          const interior =
+            nodo.querySelector("span");
+
+          if (!interior || !nodo.clientWidth) {
+            return;
+          }
+
+          const distancia =
+            interior.scrollWidth - nodo.clientWidth;
+
+          nodo.classList.toggle(
+            "mover",
+            distancia > 5
+          );
+
+          nodo.style.setProperty(
+            "--distancia",
+            -Math.max(0, distancia) + "px"
+          );
+
+          nodo.style.setProperty(
+            "--duracion",
+            Math.max(7, distancia / 22 + 4) + "s"
+          );
+
+        });
+
+    }
+
+    function programarRevisionTextos() {
+
+      clearTimeout(temporizadorTextos);
+
+      temporizadorTextos = setTimeout(
+        revisarTextos,
+        500
+      );
+
+    }
+
+    /* ========================================
+       RELOJ
+    ======================================== */
+
+    function actualizarReloj() {
+
+      const ahora = new Date();
+
+      texto(
+        "hora",
+        ahora.toLocaleTimeString("es-MX", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }).toUpperCase()
+      );
+
+      texto(
+        "fecha",
+        ahora.toLocaleDateString("es-MX", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        })
+      );
+
+    }
+
+    /* ========================================
+       CONFIGURACIÓN GENERAL
+    ======================================== */
+
+    function cargarConfiguracion() {
+
+      if (configuracionActiva) return;
+
+      configuracionActiva = true;
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(config) {
+
+          configuracionActiva = false;
+
+          aplicarConfiguracion(config || {});
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          configuracionActiva = false;
+
+          console.error(error);
+
+          texto(
+            "estadoConexion",
+            "Reconectando..."
+          );
+
+          elemento("puntoEstado")
+            .classList.remove("activo");
+
+        })
+
+        .obtenerConfiguracion();
+
+    }
+
+    function aplicarConfiguracion(config) {
+
+      const cambioFuente=(configuracion.albumFuente||"galeria") !== (config.albumFuente||"galeria");
+      configuracion = config;
+      apariencia10(config);
+      if(cambioFuente){fotosAlbum=[];bolsaAlbum=[];limpiarAlbum("Cambiando galería...");consultarAlbum();}
+
+      document.body.classList.toggle(
+        "verde",
+        config.tema === "verde"
+      );
+
+      const modo =
+        config.modoMultimedia || "spotify";
+
+      cambiarModoMultimedia(modo);
+
+      aplicarDistribucion();
+
+      actualizarAnuncio(config);
+
+      if (modoActual === "youtube") {
+
+        actualizarYoutube(config.youtubeId);
+
+        aplicarControlesYoutube(config);
+
+      }
+
+      texto("estadoConexion", "Conectado");
+
+      elemento("puntoEstado")
+        .classList.add("activo");
+
+    }
+
+    /* ========================================
+       DISTRIBUCIÓN DE PANTALLA
+    ======================================== */
+
+    function aplicarDistribucion() {
+
+      const distribucion =
+        configuracion.distribucion || "auto";
+
+      let columnas;
+
+      if (modoActual === "album") {
+
+        columnas = "1fr";
+
+      } else if (distribucion === "60/40") {
+
+        columnas = "3fr 2fr";
+
+      } else if (distribucion === "50/50") {
+
+        columnas = "1fr 1fr";
+
+      } else if (distribucion === "40/60") {
+
+        columnas = "2fr 3fr";
+
+      } else {
+
+        columnas = modoActual === "youtube"
+          ? "3fr 2fr"
+          : "2fr 3fr";
+
+      }
+
+      const contenido = elemento("contenido");
+
+      if (
+        contenido.style.gridTemplateColumns
+        !== columnas
+      ) {
+
+        contenido.style.gridTemplateColumns =
+          columnas;
+
+        programarRevisionTextos();
+
+      }
+
+    }
+
+    /* ========================================
+       SELECTOR MULTIMEDIA
+    ======================================== */
+
+    function cambiarModoMultimedia(modo) {
+
+      modo = String(modo || "")
+        .toLowerCase();
+
+      if (
+        !["spotify", "youtube", "album"]
+          .includes(modo)
+      ) {
+        modo = "spotify";
+      }
+
+      if (modoActual === modo) return;
+
+      modoActual = modo;
+
+      spotifyGeneracion++;
+
+      clearTimeout(spotifyTemporizador);
+
+      const esSpotify = modo === "spotify";
+      const esYoutube = modo === "youtube";
+      const esAlbum = modo === "album";
+
+      elemento("panelMultimedia")
+        .classList.toggle(
+          "oculto",
+          esAlbum
+        );
+
+      elemento("spotifyPanel")
+        .classList.toggle(
+          "oculto",
+          !esSpotify
+        );
+
+      elemento("youtubePanel")
+        .classList.toggle(
+          "oculto",
+          !esYoutube
+        );
+
+      elemento("logoSpotify")
+        .classList.toggle(
+          "oculto",
+          !esSpotify
+        );
+
+      elemento("logoYoutube")
+        .classList.toggle(
+          "oculto",
+          !esYoutube
+        );
+
+      texto(
+        "tituloMultimedia",
+        esSpotify ? "Spotify" : "YouTube"
+      );
+
+      if (!esYoutube && youtubeListo) {
+
+        reproductorYT.pauseVideo();
+
+      }
+
+      if (esSpotify) {
+
+        consultarSpotifyTV();
+
+      } else {
+
+        spotifyDatos = null;
+
+        elemento("ecualizador")
+          .classList.remove("activo");
+
+      }
+
+      if (esYoutube) {
+
+        cargarYoutubeAPI();
+
+        actualizarYoutube(
+          configuracion.youtubeId
+        );
+
+      }
+
+      aplicarDistribucion();
+
+      programarRevisionTextos();
+
+    }
+
+    /* ========================================
+       ANUNCIOS
+    ======================================== */
+
+    function obtenerIconoAnuncio(titulo) {
+
+      const t = titulo.toLowerCase();
+
+      if (t.includes("brindis")) return "🥂";
+      if (t.includes("cena")) return "🍽️";
+      if (t.includes("regalo")) return "🎁";
+      if (t.includes("intercambio")) return "🎁";
+      if (t.includes("piñata")) return "🪅";
+      if (t.includes("foto")) return "📸";
+      if (t.includes("bail")) return "💃";
+      if (t.includes("bienvenid")) return "🎄";
+      if (t.includes("gracias")) return "✨";
+      if (t.includes("navidad")) return "🎄";
+      if (t.includes("karaoke")) return "🎤";
+      if (t.includes("juego")) return "🎲";
+      if (t.includes("premio")) return "🏆";
+
+      return "📢";
+
+    }
+
+    function actualizarAnuncio(config) {
+
+      const visible =
+        config.anuncioVisible !== false;
+
+      const titulo =
+        config.anuncioTitulo ?? "El brindis";
+
+      const subtitulo =
+        config.anuncioSubtitulo ??
+        "Próxima actividad";
+
+      const firma = JSON.stringify([
+        visible,
+        titulo,
+        subtitulo
+      ]);
+
+      if (firma === firmaAnuncio) return;
+
+      firmaAnuncio = firma;
+
+      const anuncio = elemento("anuncio");
+
+      anuncio.classList.toggle(
+        "oculto",
+        !visible
+      );
+
+      texto("anuncioTitulo", titulo);
+
+      texto("anuncioSubtitulo", subtitulo);
+
+      texto(
+        "anuncioIcono",
+        obtenerIconoAnuncio(titulo)
+      );
+
+      if (visible) {
+
+        anuncio.classList.remove(
+          "cambio-cancion"
+        );
+
+        void anuncio.offsetWidth;
+
+        anuncio.classList.add(
+          "cambio-cancion"
+        );
+
+      }
+
+      programarRevisionTextos();
+
+    }
+
+    /* ========================================
+       YOUTUBE
+    ======================================== */
+
+    function mostrarEsperaYoutube(mensaje) {
+
+      texto("mensajeYoutube", mensaje);
+
+      elemento("esperaYoutube")
+        .classList.remove("oculto");
+
+    }
+
+    function ocultarEsperaYoutube() {
+
+      elemento("esperaYoutube")
+        .classList.add("oculto");
+
+    }
+
+    window.onYouTubeIframeAPIReady =
+      function() {
+
+        if (reproductorYT) return;
+
+        reproductorYT = new YT.Player(
+          "player",
+          {
+
+            width: "100%",
+            height: "100%",
+
+            playerVars: {
+              origin: window.location.origin,
+              autoplay: 0,
+              controls: 1,
+              rel: 0,
+              playsinline: 1,
+              fs: 1
+            },
+
+            events: {
+
+              onReady: function() {
+
+                youtubeListo = true;
+
+                if (modoActual === "youtube") {
+
+                  actualizarYoutube(
+                    configuracion.youtubeId
+                  );
+
+                  aplicarControlesYoutube(
+                    configuracion
+                  );
+
+                }
+
+              },
+
+              onStateChange: function(evento) {
+
+                if (
+                  evento.data ===
+                  YT.PlayerState.PLAYING
+                ) {
+
+                  if (modoActual !== "youtube") {
+
+                    reproductorYT.pauseVideo();
+
+                  } else {
+
+                    ocultarEsperaYoutube();
+
+                  }
+
+                }
+
+              },
+
+              onError: function(evento) {
+
+                console.error(
+                  "Error YouTube:",
+                  evento.data
+                );
+
+                mostrarEsperaYoutube(
+                  "Video no disponible. Código: " +
+                  evento.data
+                );
+
+              }
+
+            }
+
+          }
+        );
+
+      };
+
+    function cargarYoutubeAPI() {
+
+      if (youtubeCargando || reproductorYT) {
+        return;
+      }
+
+      youtubeCargando = true;
+
+      if (window.YT && window.YT.Player) {
+
+        window.onYouTubeIframeAPIReady();
+
+        return;
+
+      }
+
+      const script =
+        document.createElement("script");
+
+      script.src =
+        "https://www.youtube.com/iframe_api";
+
+      script.onerror = function() {
+
+        youtubeCargando = false;
+
+        script.remove();
+
+        mostrarEsperaYoutube(
+          "No se pudo conectar con YouTube."
+        );
+
+      };
+
+      document.head.appendChild(script);
+
+    }
+
+    function actualizarYoutube(id) {
+
+      if (
+        modoActual !== "youtube" ||
+        !youtubeListo
+      ) {
+        return;
+      }
+
+      id = String(id || "").trim();
+
+      if (!id) {
+
+        if (videoActual) {
+          reproductorYT.stopVideo();
+        }
+
+        videoActual = "";
+
+        mostrarEsperaYoutube(
+          "Selecciona un video desde el administrador."
+        );
+
+        return;
+
+      }
+
+      if (id === videoActual) return;
+
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+
+        mostrarEsperaYoutube(
+          "ID de YouTube no válido."
+        );
+
+        return;
+
+      }
+
+      videoActual = id;
+
+      ocultarEsperaYoutube();
+
+      reproductorYT.cueVideoById(id);
+
+    }
+
+    /* ========================================
+       CONTROLES REMOTOS DE YOUTUBE
+       Preparados para la siguiente etapa
+    ======================================== */
+
+    function aplicarControlesYoutube(config) {
+
+      if (
+        modoActual !== "youtube" ||
+        !youtubeListo ||
+        !reproductorYT
+      ) {
+        return;
+      }
+
+      if (
+        typeof config.youtubeVolumen === "number"
+      ) {
+
+        reproductorYT.setVolume(
+          Math.max(
+            0,
+            Math.min(100, config.youtubeVolumen)
+          )
+        );
+
+      }
+
+      const comando = config.youtubeComando;
+
+      if (!comando || !comando.id) return;
+
+      if (
+        String(comando.id) === ultimoComandoYT
+      ) {
+        return;
+      }
+
+      ultimoComandoYT = String(comando.id);
+
+      // Evita repetir órdenes antiguas
+      // al volver a abrir la televisión.
+
+      if (
+        !comando.fecha ||
+        Math.abs(Date.now() - comando.fecha)
+          > 30000
+      ) {
+        return;
+      }
+
+      switch (comando.accion) {
+
+        case "play":
+          reproductorYT.playVideo();
+          break;
+
+        case "pause":
+          reproductorYT.pauseVideo();
+          break;
+
+        case "stop":
+          reproductorYT.stopVideo();
+          break;
+
+        case "reiniciar":
+          reproductorYT.seekTo(0, true);
+          reproductorYT.playVideo();
+          break;
+
+        case "silenciar":
+          reproductorYT.mute();
+          break;
+
+        case "activarSonido":
+          reproductorYT.unMute();
+          break;
+
+      }
+
+    }
+
+    /* ========================================
+       CONSULTAS DE SPOTIFY
+    ======================================== */
+
+    function programarSpotify(ms) {
+
+      clearTimeout(spotifyTemporizador);
+
+      if (modoActual === "spotify") {
+
+        spotifyTemporizador = setTimeout(
+          consultarSpotifyTV,
+          ms
+        );
+
+      }
+
+    }
+
+    function consultarSpotifyTV() {
+
+      if (modoActual !== "spotify") return;
+
+      if (spotifyConsultaActiva) {
+
+        programarSpotify(1000);
+
+        return;
+
+      }
+
+      spotifyConsultaActiva = true;
+
+      const generacion = spotifyGeneracion;
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(datos) {
+
+          spotifyConsultaActiva = false;
+
+          if (
+            modoActual !== "spotify" ||
+            generacion !== spotifyGeneracion
+          ) {
+
+            if (modoActual === "spotify") {
+              programarSpotify(1000);
+            }
+
+            return;
+
+          }
+
+          mostrarSpotifyTV(datos || {});
+
+          let espera = 5000;
+
+          if (!datos || !datos.conectado) {
+
+            espera =
+              datos &&
+              String(datos.error).includes("429")
+                ? 60000
+                : 15000;
+
+          }
+
+          programarSpotify(espera);
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          spotifyConsultaActiva = false;
+
+          console.error(error);
+
+          if (
+            modoActual !== "spotify" ||
+            generacion !== spotifyGeneracion
+          ) {
+
+            if (modoActual === "spotify") {
+              programarSpotify(1000);
+            }
+
+            return;
+
+          }
+
+          spotifyDatos = null;
+
+          elemento("ecualizador")
+            .classList.remove("activo");
+
+          texto(
+            "spotifyEstado",
+            "Reconectando con Spotify..."
+          );
+
+          programarSpotify(15000);
+
+        })
+
+        .obtenerSpotifyTV();
+
+    }
+
+    /* ========================================
+       MOSTRAR SPOTIFY
+    ======================================== */
+
+    function mostrarSpotifyTV(datos) {
+
+      if (!datos.conectado) {
+
+        spotifyDatos = null;
+
+        elemento("ecualizador")
+          .classList.remove("activo");
+
+        texto(
+          "spotifyEstado",
+          "Spotify no disponible: " +
+          (datos.error || "")
+        );
+
+        return;
+
+      }
+
+      spotifyDatos = datos;
+
+      spotifyRecibido = Date.now();
+
+      const cancion = datos.cancion;
+
+      if (!cancion) {
+
+        texto(
+          "spotifyCancion",
+          "Esperando reproducción"
+        );
+
+        textoDesplazable(
+          "spotifyArtista", ""
+        );
+
+        textoDesplazable(
+          "spotifyAlbum", ""
+        );
+
+        texto("spotifyTiempo", "0:00");
+        texto("spotifyDuracion", "0:00");
+
+        asignarImagen(
+          elemento("spotifyPortada"),
+          ""
+        );
+
+        elemento("spotifyBarra")
+          .style.width = "0%";
+
+        elemento("ecualizador")
+          .classList.remove("activo");
+
+        texto(
+          "spotifyFila",
+          "Sin canciones disponibles"
+        );
+
+        firmaFilaSpotify = "";
+        firmaCancionSpotify = "";
+
+        texto(
+          "spotifyEstado",
+          "Spotify conectado"
+        );
+
+        return;
+
+      }
+
+      const firma = JSON.stringify([
+        cancion.nombre,
+        cancion.artista,
+        cancion.album,
+        cancion.portada
+      ]);
+
+      if (firma !== firmaCancionSpotify) {
+
+        firmaCancionSpotify = firma;
+
+        texto(
+          "spotifyCancion",
+          cancion.nombre
+        );
+
+        textoDesplazable(
+          "spotifyArtista",
+          cancion.artista
+        );
+
+        textoDesplazable(
+          "spotifyAlbum",
+          cancion.album
+        );
+
+        asignarImagen(
+          elemento("spotifyPortada"),
+          cancion.portada
+        );
+
+        const actual = elemento("spotifyActual");
+
+        actual.classList.remove(
+          "cambio-cancion"
+        );
+
+        void actual.offsetWidth;
+
+        actual.classList.add(
+          "cambio-cancion"
+        );
+
+        programarRevisionTextos();
+
+      }
+
+      texto(
+        "spotifyDuracion",
+        formatoTiempo(cancion.duracion)
+      );
+
+      elemento("ecualizador")
+        .classList.toggle(
+          "activo",
+          Boolean(datos.reproduciendo)
+        );
+
+      texto(
+        "spotifyEstado",
+        datos.reproduciendo
+          ? "● Reproduciendo desde Spotify"
+          : "Ⅱ Reproducción pausada"
+      );
+
+      if (datos.filaDisponible) {
+
+        mostrarFilaSpotify(datos.fila || []);
+
+      } else {
+
+        texto(
+          "spotifyFila",
+          "Fila temporalmente no disponible"
+        );
+
+        firmaFilaSpotify = "";
+
+      }
+
+      actualizarProgresoSpotify();
+
+    }
+
+    /* ========================================
+       FILA DE REPRODUCCIÓN
+    ======================================== */
+
+    function mostrarFilaSpotify(canciones) {
+
+      canciones = canciones.slice(0, 5);
+
+      const firma = JSON.stringify(canciones);
+
+      if (firma === firmaFilaSpotify) return;
+
+      firmaFilaSpotify = firma;
+
+      const fila = elemento("spotifyFila");
+
+      fila.replaceChildren();
+
+      if (!canciones.length) {
+
+        fila.textContent =
+          "No hay canciones en fila";
+
+        return;
+
+      }
+
+      canciones.forEach(function(cancion, i) {
+
+        const item =
+          document.createElement("div");
+
+        item.className = "spotify-item";
+
+        const numero =
+          document.createElement("span");
+
+        numero.className = "spotify-numero";
+
+        numero.textContent =
+          String(i + 1).padStart(2, "0");
+
+        const imagen =
+          document.createElement("img");
+
+        imagen.className =
+          "spotify-miniatura";
+
+        imagen.alt = "";
+
+        asignarImagen(
+          imagen,
+          cancion.portada
+        );
+
+        const info =
+          document.createElement("div");
+
+        info.className =
+          "spotify-item-info";
+
+        const nombre =
+          crearTextoDesplazable(
+            "spotify-item-nombre",
+            cancion.nombre
+          );
+
+        const artista =
+          crearTextoDesplazable(
+            "spotify-item-artista",
+            cancion.artista
+          );
+
+        const duracion =
+          document.createElement("span");
+
+        duracion.className =
+          "spotify-item-duracion";
+
+        duracion.textContent =
+          formatoTiempo(cancion.duracion);
+
+        info.append(nombre, artista);
+
+        item.append(
+          numero,
+          imagen,
+          info,
+          duracion
+        );
+
+        fila.appendChild(item);
+
+      });
+
+      programarRevisionTextos();
+
+    }
+
+    /* ========================================
+       PROGRESO DE SPOTIFY
+    ======================================== */
+
+    function actualizarProgresoSpotify() {
+
+      if (
+        modoActual !== "spotify" ||
+        !spotifyDatos ||
+        !spotifyDatos.cancion
+      ) {
+        return;
+      }
+
+      let progreso =
+        Number(spotifyDatos.progreso) || 0;
+
+      const duracion =
+        Number(
+          spotifyDatos.cancion.duracion
+        ) || 0;
+
+      if (spotifyDatos.reproduciendo) {
+
+        progreso +=
+          Date.now() - spotifyRecibido;
+
+      }
+
+      progreso = Math.max(
+        0,
+        Math.min(progreso, duracion)
+      );
+
+      const porcentaje = duracion > 0
+        ? progreso / duracion * 100
+        : 0;
+
+      elemento("spotifyBarra")
+        .style.width = porcentaje + "%";
+
+      texto(
+        "spotifyTiempo",
+        formatoTiempo(progreso)
+      );
+
+    }
+
+    /* ========================================
+       ÁLBUM
+       Preparado para conectar Google Drive
+    ======================================== */
+
+    let fotosAlbum = [], bolsaAlbum = [], actualAlbum = "";
+    let consultaAlbum = false, cargaAlbum = false, generacionAlbum = 0;
+    let siguienteAlbum = 0, ultimoAlbumOK = 0, ultimaFuenteAlbum = "";
+    let modoAlbum = "automatico", ultimoComandoAlbum = "", historialAlbum = [], forzarAlbum = "", precargaAlbum = null;
+    let consultandoComando = false, publicandoAlbum = false;
+    function publicarAlbum() {
+      if(publicandoAlbum) return;
+      const f=fotosAlbum.find(x=>x.id===actualAlbum);
+      publicandoAlbum=true;
+      posadaAPI.run.withSuccessHandler(()=>{publicandoAlbum=false;}).withFailureHandler(()=>{publicandoAlbum=false;}).publicarEstadoAlbumTV({id:f?f.id:"",etiqueta:f?f.etiqueta:"",total:fotosAlbum.length,modo:modoAlbum,ultimoComando:ultimoComandoAlbum});
+    }
+    function consultarComandoAlbum() {
+      if(consultandoComando) return;
+      consultandoComando=true;
+      posadaAPI.run.withFailureHandler(()=>{consultandoComando=false;}).withSuccessHandler(c=>{
+        consultandoComando=false;
+        if(!c || c.id===ultimoComandoAlbum) return;
+        ultimoComandoAlbum=c.id;
+        if(c.accion==="pausar" || c.accion==="fijar") { elemento("video10").pause(); modoAlbum=c.accion==="fijar"?"fijo":"pausado"; generacionAlbum++; cargaAlbum=false; forzarAlbum=""; }
+        if(c.accion==="continuar") { modoAlbum="automatico"; if(!elemento("video10").hidden)elemento("video10").play().catch(()=>{}); siguienteAlbum=Date.now()+intervaloAlbum(); }
+        if(c.accion==="anterior" || c.accion==="siguiente") {
+          generacionAlbum++; cargaAlbum=false; siguienteAlbum=0;
+          if(c.accion==="anterior") { let id; while(historialAlbum.length && !id) { const h=historialAlbum.pop(); if(h!==actualAlbum && fotosAlbum.some(f=>f.id===h)) id=h; } forzarAlbum=id||""; }
+          else forzarAlbum="";
+          avanzarAlbum(true);
+        }
+        publicarAlbum();
+      }).obtenerComandoAlbumTV();
+    }
+    function distintivoAlbum13(item) {
+ const el=elemento("distintivo13"); el.replaceChildren(); el.hidden=true; el.className="";
+ if(!item || item.video)return;
+ const span=(cl,txt)=>{const n=document.createElement("span");n.className=cl;n.textContent=txt;el.appendChild(n);};
+ if(item.grupo==="especial"){el.className="especial13";span("estrella13","★");el.hidden=false;}
+ else if(item.grupo==="recuerdos"){const ns="http://www.w3.org/2000/svg";const icon=document.createElementNS(ns,"svg");for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:"30",height:"30",fill:"none",stroke:"#d8b56e","stroke-width":"1.7","stroke-linecap":"round","stroke-linejoin":"round",role:"img","aria-label":"Recuerdos"}))icon.setAttribute(k,v);const trazo=document.createElementNS(ns,"path");trazo.setAttribute("d","M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7M12 7v5l3 2");icon.appendChild(trazo);el.appendChild(icon);const m=String(item.etiqueta||"").match(/\b(\d{4})\b/);if(m)span("anio13",m[1]);el.hidden=false;}
+ }
+ function limpiarAlbum(mensaje) {
+ distintivoAlbum13(null);
+      limpiarExtra10();
+      generacionAlbum++; cargaAlbum = false; actualAlbum = ""; precargaAlbum=null; publicarAlbum();
+      const foto = elemento("foto");
+      foto.style.display = "none"; foto.removeAttribute("src");
+      elemento("albumVacio").classList.remove("oculto");
+      texto("albumEstado", mensaje);
+    }
+    function intervaloAlbum() {
+      return Math.max(3000, Math.min(60000, Number(configuracion.intervaloFotos)||8000));
+    }
+    function consultarAlbum() {
+      if (consultaAlbum) return;
+      consultaAlbum = true;
+      posadaAPI.run.withSuccessHandler(function(lista) {
+        consultaAlbum = false; ultimoAlbumOK = Date.now();
+        const anteriores = new Set(fotosAlbum.map(f=>f.id));
+        if(!lista || lista.fuente !== (configuracion.albumFuente||"galeria")){setTimeout(consultarAlbum,1000);return;}
+        fotosAlbum = Array.isArray(lista.fotos) ? lista.fotos : [];
+        const ids = new Set(fotosAlbum.map(f=>f.id));
+        bolsaAlbum = bolsaAlbum.filter(id=>ids.has(id));
+        fotosAlbum.forEach(f=>{if(!anteriores.has(f.id)) bolsaAlbum.push(f.id);});
+        if (!fotosAlbum.length) { limpiarAlbum("Esperando fotografías aprobadas"); return; }
+        if (actualAlbum && !ids.has(actualAlbum)) limpiarAlbum("Actualizando álbum...");
+        if (!actualAlbum && !cargaAlbum) siguienteAlbum = 0;
+        avanzarAlbum();
+      }).withFailureHandler(function(error) {
+        consultaAlbum = false; console.error(error);
+        texto("albumEstado", "Reconectando con el álbum...");
+      }).obtenerAlbumTV();
+    }
+    function avanzarAlbum(manual=false) {
+      if (ultimoAlbumOK && Date.now()-ultimoAlbumOK>45000) {
+        limpiarAlbum("Álbum temporalmente sin conexión"); return;
+      }
+      if(cargaAlbum || !fotosAlbum.length || (!manual && actualAlbum && modoAlbum!=="automatico") || Date.now()<siguienteAlbum) return;
+      if(!bolsaAlbum.length) bolsaAlbum=fotosAlbum.map(f=>f.id);
+      const opciones=bolsaAlbum.filter(id=>id!==actualAlbum);
+      if(!opciones.length && fotosAlbum.length>1) {
+        bolsaAlbum=fotosAlbum.map(f=>f.id).filter(id=>id!==actualAlbum);
+      }
+      const candidatos=bolsaAlbum.filter(id=>id!==actualAlbum);
+      const grupo=candidatos.length?candidatos:bolsaAlbum;
+      let elegibles=grupo;
+      if(configuracion.albumFuente==="todas" && configuracion.albumOrden!=="aleatorio") {
+        const fuentes=["galeria","especial","recuerdos"];
+        for(let i=1;i<=3;i++) {
+          const fuente=fuentes[(fuentes.indexOf(ultimaFuenteAlbum)+i)%3];
+          const disponibles=fotosAlbum.filter(f=>f.grupo===fuente && f.id!==actualAlbum);
+          if(!disponibles.length) continue;
+          let pendientes=disponibles.filter(f=>bolsaAlbum.includes(f.id));
+          if(!pendientes.length){bolsaAlbum.push(...disponibles.map(f=>f.id));pendientes=disponibles;}
+          elegibles=pendientes.map(f=>f.id);break;
+        }
+      }
+      const destacados=new Set((configuracion.destacadas||"").split(/\s+/));
+      if(configuracion.prioridad==="alta"&&Math.random()<0.5){const preferidos=elegibles.filter(id=>destacados.has(id));if(preferidos.length)elegibles=preferidos;}
+      const retroceso=!!forzarAlbum;
+      const id=forzarAlbum || (precargaAlbum && elegibles.includes(precargaAlbum.id)?precargaAlbum.id:elegibles[Math.floor(Math.random()*elegibles.length)]);
+      forzarAlbum="";
+      bolsaAlbum=bolsaAlbum.filter(x=>x!==id);
+      const item=fotosAlbum.find(f=>f.id===id);
+      if(!item) return;
+      if(id===actualAlbum){siguienteAlbum=Date.now()+intervaloAlbum();return;}
+      limpiarExtra10();
+      if(item.video){distintivoAlbum13(null);if(actualAlbum&&!retroceso)historialAlbum.push(actualAlbum);actualAlbum=id;ultimaFuenteAlbum=item.grupo;siguienteAlbum=Date.now()+180000;publicarAlbum();reproducirVideo10(item);return;}
+      cargaAlbum=true;
+      const turno=++generacionAlbum, imagen=precargaAlbum && precargaAlbum.id===id?precargaAlbum.imagen:new Image();
+      precargaAlbum=null;
+      const fallo=function(){
+        if(turno!==generacionAlbum)return;
+        generacionAlbum++; cargaAlbum=false; siguienteAlbum=Date.now()+3000;
+        texto("albumEstado","Imagen no disponible; reintentando...");
+      };
+      const limite=setTimeout(fallo,12000);
+      imagen.onerror=function(){clearTimeout(limite);fallo();};
+      imagen.onload=function(){
+        clearTimeout(limite);
+        if(turno!==generacionAlbum)return;
+        cargaAlbum=false;
+        if(!fotosAlbum.some(f=>f.id===id))return;
+        const foto=elemento("foto");
+        foto.src=imagen.src; foto.style.display="block";
+        elemento("albumVacio").classList.add("oculto");
+        foto.classList.remove("fundido-album","zoom-album","desplazamiento-album"); void foto.offsetWidth;
+        let efecto=configuracion.albumTransicion||"fundido";
+        if(efecto==="aleatorio") efecto=["fundido","zoom","desplazamiento"][Math.floor(Math.random()*3)];
+        if(["fundido","zoom","desplazamiento"].includes(efecto)) foto.classList.add(efecto+"-album");
+        if(actualAlbum && !retroceso) {historialAlbum.push(actualAlbum); if(historialAlbum.length>200) historialAlbum.shift();}
+        actualAlbum=id; ultimaFuenteAlbum=item.grupo; siguienteAlbum=Date.now()+intervaloAlbum();
+        distintivoAlbum13(item);
+        texto("albumEstado","● "+item.etiqueta+" · "+fotosAlbum.length+" fotografías");
+
+        publicarAlbum();
+        let opcionesPre=fotosAlbum.filter(f=>f.id!==id && bolsaAlbum.includes(f.id));
+        if(!opcionesPre.length) opcionesPre=fotosAlbum.filter(f=>f.id!==id);
+        if(configuracion.albumFuente==="todas" && configuracion.albumOrden!=="aleatorio") {
+          const fuentes=["galeria","especial","recuerdos"];
+          for(let i=1;i<=3;i++){const g=fuentes[(fuentes.indexOf(item.grupo)+i)%3]; const a=opcionesPre.filter(f=>f.grupo===g); if(a.length){opcionesPre=a;break;}}
+        }
+        if(opcionesPre.length){const f=opcionesPre[Math.floor(Math.random()*opcionesPre.length)];const im=new Image();im.src=f.url;precargaAlbum={id:f.id,imagen:im};}
+      };
+      if(imagen.complete && imagen.naturalWidth>0) imagen.onload(); else imagen.src=item.url;
+    }
+
+    /* ========================================
+       INICIAR TELEVISIÓN
+    ======================================== */
+
+    function iniciarTV() {
+
+      actualizarReloj();
+
+      setInterval(
+        actualizarReloj,
+        1000
+      );
+
+      setInterval(
+        actualizarProgresoSpotify,
+        1000
+      );
+
+      window.addEventListener(
+        "resize",
+        programarRevisionTextos
+      );
+
+      cargarConfiguracion();
+      consultarAlbum();
+      setInterval(consultarAlbum, 15000);
+      setInterval(avanzarAlbum, 500);
+      consultarComandoAlbum();
+      setInterval(consultarComandoAlbum, 2500);
+      setInterval(publicarAlbum, 8000);
+
+      setInterval(
+        cargarConfiguracion,
+        10000
+      );
+
+    }
+
+
+let firmaEfecto10='', videoTurno10=0;
+function limpiarExtra10(){const v=elemento('video10');v.pause();v.hidden=true;v.removeAttribute('src');v.load();videoTurno10++;}
+function reproducirVideo10(item){limpiarExtra10();const v=elemento('video10'), turno=++videoTurno10;v.muted=!configuracion.videoSonido;v.hidden=false;v.src='https://drive.google.com/uc?export=download&id='+encodeURIComponent(item.id);const fin=()=>{if(turno!==videoTurno10)return;limpiarExtra10();siguienteAlbum=0;avanzarAlbum();};v.onended=fin;v.onerror=()=>{texto('albumEstado','Video incompatible; continuando');fin();};v.onplaying=()=>{if(turno===videoTurno10)siguienteAlbum=Date.now()+Math.min(180000,Math.max(8000,(v.duration||30)*1000));};v.play().catch(()=>fin());setTimeout(()=>{if(turno===videoTurno10&&v.readyState<2)fin();},12000);}
+function apariencia10(c){const root=document.documentElement;document.querySelector('.marca h1').textContent=c.tituloTV||'Posada Perrona';document.querySelector('.reloj').style.visibility=c.relojTV===false?'hidden':'visible';root.style.setProperty('--dorado',c.acento||'#dfc28a');document.body.style.fontFamily=c.fuenteTV||'';document.body.style.backgroundImage=c.fondo?'url('+JSON.stringify(c.fondo)+')':'';document.body.style.backgroundSize='cover';document.querySelectorAll('.panel').forEach(e=>e.style.borderWidth=c.bordesTV===false?'0':'');const logo=elemento('logo10');logo.hidden=!c.logoTV;if(c.logoTV&&logo.getAttribute('src')!==c.logoTV)logo.src=c.logoTV;const pantalla=elemento('pantalla10');pantalla.hidden=!c.pantalla||c.pantalla==='normal';pantalla.textContent=c.pantalla==='descanso'?'Hasta pronto · Posada Perrona':c.mensajePantalla||'¡Bienvenidos!';const firma=[c.efectoTV,c.intensidad,c.rendimiento].join('|');if(firma!==firmaEfecto10){firmaEfecto10=firma;const e=elemento('efectos10');e.replaceChildren();if(c.efectoTV&&c.efectoTV!=='ninguno'&&c.rendimiento!=='ligero'){for(let i=0;i<({baja:10,media:22,alta:40}[c.intensidad]||22);i++){const s=document.createElement('span');s.textContent=c.efectoTV==='nieve'?'❄':c.efectoTV==='luces'?'●':'✦';s.style.cssText='font-size:'+(14+Math.random()*24)+'px;left:'+Math.random()*100+'%;color:'+(c.efectoTV==='nieve'?'white':'#dfc28a')+';opacity:.55;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+Math.random()*15+'s';e.append(s);}}}}
+
+    iniciarTV();
+const QRLocal10=(()=>{const modules={'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,m.exports,require);}return cache[id].exports;}return require("./index");})();
+
+let avisoConsultando10=false, firmaQR10='', ultimaRespuesta10=0;
+function pintarAviso10(d){
+ const e=d.emergencia||{}, a=d.programado, q=d.qr||{}, overlay=elemento('avisoCompleto10');
+ const activo=e.activa?e:a;
+ overlay.hidden=!activo;overlay.classList.toggle('emergencia10',!!e.activa);
+ if(activo){texto('avisoTitulo10',activo.titulo||'');texto('avisoMensaje10',e.activa?e.mensaje||'':a.subtitulo||'');}
+ const box=elemento('qrTV10');box.hidden=true;
+ if(!activo&&q.visible&&q.enlace){
+  const firma=JSON.stringify(q);
+  try{
+   if(firma!==firmaQR10){const qr=new QRLocal10(-1,1);qr.addData(new URL(q.enlace).href);qr.make();const n=qr.getModuleCount(), canvas=elemento('qrCanvas10'), escala=Math.max(1,Math.floor(q.tamano/(n+8)));canvas.width=canvas.height=(n+8)*escala;const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='black';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+4)*escala,(r+4)*escala,escala,escala);firmaQR10=firma;}
+   box.style.left=q.posicion==='izquierda'?'2vw':'auto';box.style.right=q.posicion==='izquierda'?'auto':'2vw';box.hidden=false;
+  }catch(err){console.error('QR:',err);}
+ }
+}
+function consultarAviso10(){if(avisoConsultando10)return;avisoConsultando10=true;posadaAPI.run.withSuccessHandler(d=>{avisoConsultando10=false;ultimaRespuesta10=Date.now();pintarAviso10(d||{});}).withFailureHandler(e=>{avisoConsultando10=false;console.warn('Comunicación:',e.message);}).obtenerAvisoActivoTV();}
+
+
+
+  
+const temas12={bienvenida:['#071b15','#376c43'],brindis:['#21130b','#a46d26'],intercambio:['#310d17','#a83a32'],cena:['#24170e','#936331'],fiesta:['#190d35','#9b306f'],descanso:['#101d2b','#48677c'],despedida:['#101b30','#6b759b'],personalizada:['#13171a','#806c45']};
+let escena12=null, escenaFirma12='', escenaQRFirma12='', aviso12={}, relojServidor12=0, relojLocal12=0;
+const pintarAvisoOriginal12=pintarAviso10;
+pintarAviso10=function(d){aviso12=d||{};escena12=aviso12.escena||null;relojServidor12=Number(aviso12.servidor)||Date.now();relojLocal12=performance.now();try{pintarAvisoOriginal12(aviso12);}finally{pintarEscena12();}};
+function decorarEsc13(tipo){
+const temas={bienvenida:'<g stroke="#d8b56e" fill="none"><path d="M0 180 Q150 10 320 0 M1280 180 Q1130 10 960 0" stroke-width="5"/><circle cx="100" cy="150" r="45"/><circle cx="1180" cy="150" r="45"/><path d="M100 0V105M1180 0V105"/></g>',brindis:'<g stroke="#f0ca80" fill="none" stroke-width="4"><path d="M70 430h130l-15 100q-50 65-100 0z M135 565v95m-55 0h110 M1080 430h130l-15 100q-50 65-100 0z M1145 565v95m-55 0h110"/></g>',intercambio:'<g stroke="#d8b56e" fill="#6d2434" stroke-width="3"><rect x="35" y="520" width="150" height="150"/><rect x="1095" y="520" width="150" height="150"/><path d="M110 520v150M35 565h150M1170 520v150M1095 565h150"/></g>',cena:'<g fill="#d8b56e"><rect x="85" y="530" width="18" height="130"/><rect x="1177" y="530" width="18" height="130"/><ellipse cx="94" cy="505" rx="10" ry="25" fill="#ffe5a0"/><ellipse cx="1186" cy="505" rx="10" ry="25" fill="#ffe5a0"/></g>',fiesta:'<g fill="#d8b56e" opacity=".6"><path d="M0 0L350 720H210L0 200Z M1280 0L930 720h140l210-520Z"/></g>',descanso:'<g fill="none" stroke="#d8b56e" stroke-width="3"><path d="M35 680V530Q100 430 165 530V680 M1115 680V530Q1180 430 1245 530V680"/><path d="M80 650Q50 610 100 560Q150 620 120 650Z M1160 650Q1130 610 1180 560Q1230 620 1200 650Z" fill="#d8b56e"/></g>',despedida:'<g fill="#afc6c8" opacity=".6"><path d="M0 690L100 440l100 250Z M110 720l110-210 110 210Z M1080 690l100-250 100 250Z M950 720l110-210 110 210Z"/></g>',personalizada:'<g fill="none" stroke="#d8b56e" stroke-width="2"><path d="M35 180V35h180 M1065 35h180v145 M35 540v145h180 M1065 685h180V540"/></g>'};
+const el=elemento('escena12');el.dataset.tema=tipo; elemento('adornoEsc13').innerHTML='<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+(temas[tipo]||temas.personalizada)+'</svg>';
+}
+function aplicarEstiloEsc13(e){
+ const el=elemento('escena12'), titulo=elemento('escenaTitulo12'), sub=elemento('escenaSub12');
+ const color=(v,d)=>/^#[0-9a-f]{6}$/i.test(String(v))?v:d;
+ titulo.style.color=color(e.colorTitulo,'#ffe6af');sub.style.color=color(e.colorSub,'#fff4df');
+ titulo.style.fontSize='clamp(28px,'+Math.max(3,Math.min(8,Number(e.tamanoTitulo)||5.4))+'vw,150px)';
+ el.querySelector('.cuerpo12').style.textAlign=['left','center','right'].includes(e.alineacion)?e.alineacion:'center';
+ const oscuridad=Math.max(0,Math.min(90,Number(e.oscurecer??45)||0))/100;
+ el.style.setProperty('--osc13',oscuridad);
+ let fondo='';try{const u=new URL(e.fondoImagen);if(u.protocol==='https:')fondo='url('+JSON.stringify(u.href)+')';}catch(_){}
+ el.style.backgroundImage=fondo?'linear-gradient(rgba(0,0,0,'+oscuridad+'),rgba(0,0,0,'+oscuridad+')),'+fondo:'';
+ el.style.backgroundSize=fondo?'cover':'';el.style.backgroundPosition=fondo?'center':'';
+ el.classList.toggle('fondoPropio13',!!fondo);
+ elemento('adornoEsc13').hidden=e.adornos===false;el.querySelector('.destellos12').hidden=e.adornos===false;
+}
+function pintarEscena12(){const el=elemento('escena12'), e=escena12, ahora=relojServidor12+performance.now()-relojLocal12;const activa=e&&(!e.duracion||ahora<e.inicio+e.duracion*1000)&&!(aviso12.emergencia||{}).activa&&!aviso12.programado;el.hidden=!activa;if(!activa)return; elemento('qrTV10').hidden=true;
+if(escenaFirma12!==e.id){escenaFirma12=e.id;decorarEsc13(e.tipo);aplicarEstiloEsc13(e);const tema=temas12[e.tipo]||temas12.personalizada;el.style.setProperty('--fondo',tema[0]);el.style.setProperty('--luz',tema[1]);el.classList.remove('entrada12');void el.offsetWidth;el.classList.add('entrada12');texto('escenaTitulo12',e.titulo);texto('escenaSub12',e.subtitulo);}
+const q=elemento('escenaQR12');q.hidden=!e.qr;q.dataset.lado=e.qrPosicion==='izquierda'?'izquierda':'derecha';texto('escenaTexto12',e.qrTexto||'¡Únete a nuestro álbum y sube tus fotos!');
+if(e.qr){const enlace=aviso12.qrEscenaEnlace||(aviso12.qr||{}).enlace||'https://mateo10loza-oss.github.io/Posada-perrona-2026/';const firma=enlace+'|'+e.qrTamano;try{if(firma!==escenaQRFirma12){const qr=new QRLocal10(-1,1);qr.addData(new URL(enlace).href);qr.make();const n=qr.getModuleCount(),c=elemento('escenaCanvas12'),escala=Math.max(1,Math.floor((e.qrTamano||240)/(n+8)));c.width=c.height=(n+8)*escala;c.style.width=(e.qrTamano||240)+'px';const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))ctx.fillRect((k+4)*escala,(r+4)*escala,escala,escala);escenaQRFirma12=firma;}}catch(err){q.hidden=true;console.warn('QR escena',err);}}
+const segundos=Math.max(0,Math.ceil((e.inicio+e.duracion*1000-ahora)/1000));texto('escenaCuenta12',e.cuenta&&e.duracion?Math.floor(segundos/60)+':'+String(segundos%60).padStart(2,'0'):'');}
+consultarAviso10();setInterval(consultarAviso10,2500);setInterval(pintarEscena12,500);
+
+// V1.3.1 — Estado real de YouTube, sin modificar la reproducción.
+let envioYoutube131=false;
+function publicarYoutube131(){
+  if(envioYoutube131 || modoActual!=="youtube" || !youtubeListo || !reproductorYT) return;
+  try {
+    const p=reproductorYT;
+    const d={videoId:(p.getVideoData()||{}).video_id||"",estado:p.getPlayerState(),volumen:p.getVolume(),silencio:p.isMuted(),tiempo:p.getCurrentTime(),duracion:p.getDuration()};
+    envioYoutube131=true;
+    posadaAPI.run.withSuccessHandler(()=>{envioYoutube131=false;}).withFailureHandler(err=>{envioYoutube131=false;console.warn("Estado YouTube",err);}).publicarEstadoYoutube131(d);
+  } catch(err){envioYoutube131=false;console.warn("Lectura YouTube",err);}
+}
+setInterval(publicarYoutube131,5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)publicarYoutube131();});
+</script>
+
+</body>
+
+</html>
