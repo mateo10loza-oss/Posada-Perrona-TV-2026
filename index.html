@@ -21,15 +21,15 @@
       background: radial-gradient(
         ellipse at top, #20352c, #101010 65%
       );
-      color: #ffffff;
+      color: white;
       font-family: Arial, sans-serif;
       padding: 24px;
     }
 
     .panel {
       width: 100%;
-      max-width: 520px;
-      padding: 40px;
+      max-width: 550px;
+      padding: 35px;
       background: #191919;
       border: 1px solid #d8b56e;
       border-radius: 24px;
@@ -39,25 +39,23 @@
 
     .logo {
       font-size: 55px;
-      margin-bottom: 20px;
     }
 
     h1 {
       color: #d8b56e;
-      margin-bottom: 8px;
     }
 
     p {
-      color: #aaaaaa;
-      line-height: 1.6;
+      color: #aaa;
     }
 
     .estado {
-      margin-top: 25px;
-      padding: 16px;
+      margin: 25px 0;
+      padding: 18px;
       border-radius: 12px;
       background: #242424;
       text-align: left;
+      line-height: 1.8;
     }
 
     .correcto {
@@ -68,15 +66,42 @@
       color: #eab308;
     }
 
+    .error {
+      color: #f87171;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #d8b56e;
+      color: #101010;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    #detalle {
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
     footer {
       margin-top: 25px;
+      color: #888;
       font-size: 12px;
-      color: #777777;
     }
   </style>
 </head>
 
 <body>
+
   <main class="panel">
 
     <div class="logo">🎄</div>
@@ -86,23 +111,120 @@
     <p>2026 · Versión 2.0</p>
 
     <div class="estado">
-      <p class="correcto">
+
+      <div class="correcto">
         ● GitHub Pages funcionando
-      </p>
+      </div>
 
-      <p class="pendiente">
-        ● Comunicación con servidor pendiente
-      </p>
+      <div id="cloudflare" class="pendiente">
+        ● Comprobando Cloudflare...
+      </div>
 
-      <p class="pendiente">
+      <div id="conexion" class="pendiente">
+        ● Comprobando comunicación...
+      </div>
+
+      <div id="appsScript" class="pendiente">
+        ● Apps Script pendiente
+      </div>
+
+      <div id="autenticacion" class="pendiente">
         ● Autenticación pendiente
-      </p>
+      </div>
+
     </div>
+
+    <button id="boton" onclick="comprobar()">
+      Comprobar conexión
+    </button>
+
+    <p id="detalle"></p>
 
     <footer>
       Posada Perrona 2026 · Sistema multimedia
     </footer>
 
   </main>
+
+  <script>
+    const API =
+      "https://posada-perrona-tv-api.mateo10loza.workers.dev/";
+
+    function estado(id, texto, clase) {
+      const elemento = document.getElementById(id);
+      elemento.textContent = "● " + texto;
+      elemento.className = clase;
+    }
+
+    async function comprobar() {
+      const boton = document.getElementById("boton");
+      const detalle = document.getElementById("detalle");
+
+      boton.disabled = true;
+      detalle.textContent = "";
+
+      estado("cloudflare",
+        "Comprobando Cloudflare...", "pendiente");
+
+      estado("conexion",
+        "Comprobando comunicación...", "pendiente");
+
+      const inicio = performance.now();
+
+      try {
+        const respuesta = await fetch(API, {
+          method: "GET",
+          cache: "no-store",
+          signal: AbortSignal.timeout(15000)
+        });
+
+        if (!respuesta.ok) {
+          throw new Error("HTTP " + respuesta.status);
+        }
+
+        const datos = await respuesta.json();
+
+        if (datos.ok !== true) {
+          throw new Error("Respuesta inválida");
+        }
+
+        estado("cloudflare",
+          "Cloudflare conectado", "correcto");
+
+        if (datos.github === "Conectado") {
+          estado("conexion",
+            "GitHub y Cloudflare conectados",
+            "correcto");
+        } else {
+          estado("conexion",
+            "Origen pendiente de verificar",
+            "pendiente");
+        }
+
+        const latencia = Math.round(
+          performance.now() - inicio
+        );
+
+        detalle.textContent =
+          "Tiempo de respuesta: " + latencia + " ms" +
+          " · Versión: " + datos.version;
+
+      } catch (error) {
+        estado("cloudflare",
+          "Error de conexión", "error");
+
+        estado("conexion",
+          "Comunicación no disponible", "error");
+
+        detalle.textContent = error.message;
+
+      } finally {
+        boton.disabled = false;
+      }
+    }
+
+    comprobar();
+  </script>
+
 </body>
 </html>
