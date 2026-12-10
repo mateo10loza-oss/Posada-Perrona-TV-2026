@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +7,9 @@
 <meta name="referrer" content="no-referrer">
 
 <title>Posada Perrona TV 2026</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
 
@@ -351,6 +353,10 @@ footer {
 
 }
 
+ .instalar { background: #20382d; border-color: var(--oro); color: var(--oro); }
+ .instalar strong { color: var(--oro); }
+ .estado-pwa { font-size: 12px; color: var(--secundario); text-align: center; line-height: 1.6; }
+ .logo img { width: 80px; height: 80px; border-radius: 18px; }
 </style>
 </head>
 
@@ -360,7 +366,7 @@ footer {
 
   <header class="encabezado">
 
-    <div class="logo">🎄</div>
+    <div class="logo"><img src="./icon-192.png" alt="Posada Perrona TV"></div>
 
     <h1>Posada Perrona TV</h1>
 
@@ -583,9 +589,18 @@ footer {
 
   </section>
 
+  <button type="button" class="opcion opcion-secundaria instalar" id="instalarApp" hidden>
+    <span class="opcion-icono">⬇️</span>
+    <span class="opcion-contenido"><strong>Instalar aplicación</strong></span>
+    <span class="flecha">›</span>
+  </button>
+  <p id="estadoInstalacion" class="estado-pwa" role="status"></p>
+  <p id="estadoRed" class="estado-pwa" role="status"></p>
+  <p id="estadoSW" class="estado-pwa" role="status"></p>
+
   <footer>
 
-    Posada Perrona 2026 · V2.0
+    Posada Perrona 2026 · V2.1.0
 
   </footer>
 
@@ -1305,6 +1320,78 @@ $("verificarSesion").addEventListener(
  * INICIALIZACION
  *************************************************/
 
+/*************************************************
+ * APLICACION INSTALABLE (PWA)
+ *************************************************/
+let solicitudInstalacion = null;
+let instaladaEnEstaPagina = false;
+const modoApp = window.matchMedia("(display-mode: standalone)");
+
+function actualizarInstalacion() {
+  const instalada = modoApp.matches || navigator.standalone === true || instaladaEnEstaPagina;
+  $("instalarApp").hidden = instalada || !solicitudInstalacion;
+  $("estadoInstalacion").textContent = instalada
+    ? modoApp.matches || navigator.standalone === true ? "Aplicación en modo instalado." : "Instalación aceptada."
+    : solicitudInstalacion ? "Disponible para instalar."
+    : "Si tu navegador lo permite, instala la aplicación desde su menú.";
+}
+
+window.addEventListener("beforeinstallprompt", evento => {
+  evento.preventDefault();
+  solicitudInstalacion = evento;
+  actualizarInstalacion();
+});
+
+$("instalarApp").addEventListener("click", async () => {
+  const solicitud = solicitudInstalacion;
+  if (!solicitud) return;
+  solicitudInstalacion = null;
+  $("instalarApp").disabled = true;
+  try {
+    await solicitud.prompt();
+    const resultado = await solicitud.userChoice;
+    if (resultado.outcome === "accepted") instaladaEnEstaPagina = true;
+  } catch {
+    // El navegador puede cancelar o rechazar la solicitud.
+  } finally {
+    $("instalarApp").disabled = false;
+    actualizarInstalacion();
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  instaladaEnEstaPagina = true;
+  solicitudInstalacion = null;
+  actualizarInstalacion();
+});
+modoApp.addEventListener("change", actualizarInstalacion);
+
+function actualizarRed() {
+  $("estadoRed").textContent = navigator.onLine
+    ? "Red disponible · La sesión se verifica con el servidor."
+    : "Sin conexión de red · Se requiere internet.";
+}
+window.addEventListener("online", actualizarRed);
+window.addEventListener("offline", actualizarRed);
+
+async function registrarPWA() {
+  if (!("serviceWorker" in navigator)) {
+    $("estadoSW").textContent = "Service Worker no compatible.";
+    return;
+  }
+  try {
+    await navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" });
+    $("estadoSW").textContent = "Service Worker registrado.";
+    await navigator.serviceWorker.ready;
+    $("estadoSW").textContent = "Recursos sin conexión preparados.";
+  } catch {
+    $("estadoSW").textContent = "No se pudo preparar la pantalla sin conexión. El menú sigue disponible.";
+  }
+}
+
+actualizarInstalacion();
+actualizarRed();
+registrarPWA();
 comprobarSesion();
 
 </script>
