@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Diagnóstico | Posada Perrona TV</title>
+
+<style>
+
+:root {
+  --oro: #d8b56e;
+  --verde: #4ade80;
+  --rojo: #f87171;
+  --gris: #999999;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #101010;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.contenedor {
+  max-width: 950px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.logo {
+  font-size: 50px;
+}
+
+h1 {
+  color: var(--oro);
+  font-size: 28px;
+}
+
+.subtitulo {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.panel {
+  background: #191919;
+  border: 1px solid #333333;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.indicador {
+  background: #242424;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.indicador strong {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.indicador span {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.verde {
+  color: var(--verde);
+}
+
+.rojo {
+  color: var(--rojo);
+}
+
+.oro {
+  color: var(--oro);
+}
+
+.barra {
+  height: 8px;
+  border-radius: 10px;
+  background: #333333;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progreso {
+  height: 100%;
+  width: 0%;
+  background: var(--oro);
+  transition: width .3s;
+}
+
+.prueba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #333333;
+}
+
+.prueba:last-child {
+  border-bottom: none;
+}
+
+.nombre {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.detalle {
+  color: var(--gris);
+  font-size: 12px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.estado {
+  white-space: nowrap;
+  font-size: 13px;
+  text-align: right;
+}
+
+.pendiente {
+  color: var(--gris);
+}
+
+.ejecutando {
+  color: var(--oro);
+}
+
+.correcto {
+  color: var(--verde);
+}
+
+.error {
+  color: var(--rojo);
+}
+
+button, .boton {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--oro);
+  color: #101010;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.secundario {
+  background: #292929;
+  color: white;
+  border: 1px solid #444444;
+}
+
+#mensaje {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gris);
+}
+
+footer {
+  text-align: center;
+  color: #777777;
+  font-size: 12px;
+  padding: 15px;
+}
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .indicador strong {
+    font-size: 23px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="contenedor">
+
+  <header>
+    <div class="logo">🎄</div>
+    <h1>Posada Perrona TV</h1>
+    <p class="subtitulo">
+      Diagnóstico de producción · V2.0
+    </p>
+  </header>
+
+  <section class="panel">
+
+    <div class="resumen">
+
+      <div class="indicador">
+        <strong id="correctas" class="verde">0</strong>
+        <span>Correctas</span>
+      </div>
+
+      <div class="indicador">
+        <strong id="fallidas" class="rojo">0</strong>
+        <span>Fallidas</span>
+      </div>
+
+      <div class="indicador">
+        <strong id="latencia" class="oro">—</strong>
+        <span>Promedio (ms)</span>
+      </div>
+
+    </div>
+
+    <div class="barra">
+      <div class="progreso" id="progreso"></div>
+    </div>
+
+    <p id="mensaje" role="status">
+      Verificando sesión de administrador...
+    </p>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>Pruebas de producción</h2>
+
+    <div id="lista"></div>
+
+  </section>
+
+  <section class="panel">
+
+    <button id="ejecutar" disabled>
+      Ejecutar diagnóstico
+    </button>
+
+    <button id="copiar" class="secundario" disabled>
+      Copiar resultados
+    </button>
+
+    <a href="./index.html" class="boton secundario">
+      Volver al menú principal
+    </a>
+
+  </section>
+
+  <footer>
+    Posada Perrona TV 2026 · Diagnóstico temporal
+  </footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+const API =
+  "https://posada-perrona-tv-api.mateo10loza.workers.dev";
+
+const CLAVE_SESION = "posada_tv_session_v2";
+
+const $ = id => document.getElementById(id);
+
+let resultados = [];
+
+let ejecutando = false;
+
+
+/*************************************************
+ * PRUEBAS DISPONIBLES
+ *************************************************/
+
+const PRUEBAS = [
+
+  {
+    nombre: "API de producción",
+    accion: "ping"
+  },
+
+  {
+    nombre: "Configuración general",
+    accion: "obtenerConfiguracion"
+  },
+
+  {
+    nombre: "Álbum de fotografías",
+    accion: "obtenerAlbumTV"
+  },
+
+  {
+    nombre: "Spotify",
+    accion: "obtenerSpotifyTV"
+  },
+
+  {
+    nombre: "Controles de Spotify",
+    accion: "obtenerEstadoControlSpotify"
+  },
+
+  {
+    nombre: "Estado de YouTube",
+    accion: "obtenerEstadoYoutube131"
+  },
+
+  {
+    nombre: "Comunicación y anuncios",
+    accion: "obtenerComunicacionTV"
+  },
+
+  {
+    nombre: "Escenas cinematográficas",
+    accion: "obtenerEscenaV12"
+  },
+
+  {
+    nombre: "Perfiles guardados",
+    accion: "listarPerfilesV10"
+  },
+
+  {
+    nombre: "Estado del álbum",
+    accion: "obtenerEstadoAlbumTV"
+  }
+
+];
+
+
+/*************************************************
+ * CONEXION CON CLOUDFLARE
+ *************************************************/
+
+async function solicitar(ruta, opciones = {}) {
+
+  const token = sessionStorage.getItem(
+    CLAVE_SESION
+  );
+
+  if (!token) {
+    throw new Error("No existe una sesión activa");
+  }
+
+  const controlador = new AbortController();
+
+  const tiempo = setTimeout(() => {
+    controlador.abort();
+  }, 35000);
+
+  try {
+
+    const respuesta = await fetch(API + ruta, {
+
+      ...opciones,
+
+      headers: {
+
+        ...(opciones.headers || {}),
+
+        "Authorization": "Bearer " + token
+
+      },
+
+      cache: "no-store",
+
+      credentials: "omit",
+
+      redirect: "error",
+
+      signal: controlador.signal
+
+    });
+
+    const datos = await respuesta.json();
+
+    if (respuesta.status === 401) {
+
+      sessionStorage.removeItem(CLAVE_SESION);
+
+      throw new Error("Sesión inválida o expirada");
+
+    }
+
+    if (!respuesta.ok || datos.ok !== true) {
+
+      throw new Error(
+        datos.error || "Error HTTP " + respuesta.status
+      );
+
+    }
+
+    return datos;
+
+  } finally {
+
+    clearTimeout(tiempo);
+
+  }
+
+}
+
+
+/*************************************************
+ * VALIDAR SESION
+ *************************************************/
+
+async function verificarSesion() {
+
+  try {
+
+    const datos = await solicitar("/sesion");
+
+    if (
+      datos.autenticado !== true ||
+      datos.rol !== "admin"
+    ) {
+
+      throw new Error("Acceso no autorizado");
+
+    }
+
+    $("mensaje").textContent =
+      "Sesión válida. Listo para ejecutar las pruebas.";
+
+    $("ejecutar").disabled = false;
+
+  } catch (error) {
+
+    $("mensaje").textContent =
+      error.message +
+      ". Regresa al menú principal e inicia sesión.";
+
+    $("ejecutar").disabled = true;
+
+  }
+
+}
+
+
+/*************************************************
+ * INTERFAZ DE RESULTADOS
+ *************************************************/
+
+function prepararLista() {
+
+  $("lista").replaceChildren();
+
+  PRUEBAS.forEach((prueba, indice) => {
+
+    const fila = document.createElement("div");
+
+    fila.className = "prueba";
+
+    const izquierda = document.createElement("div");
+
+    const nombre = document.createElement("div");
+
+    nombre.className = "nombre";
+
+    nombre.textContent =
+      (indice + 1) + ". " + prueba.nombre;
+
+    const detalle = document.createElement("div");
+
+    detalle.className = "detalle";
+
+    detalle.id = "detalle-" + indice;
+
+    detalle.textContent = prueba.accion;
+
+    izquierda.append(nombre, detalle);
+
+    const estado = document.createElement("div");
+
+    estado.id = "estado-" + indice;
+
+    estado.className = "estado pendiente";
+
+    estado.textContent = "Pendiente";
+
+    fila.append(izquierda, estado);
+
+    $("lista").appendChild(fila);
+
+  });
+
+}
+
+
+function actualizarEstado(
+  indice,
+  estado,
+  texto,
+  detalle
+) {
+
+  const elemento = $("estado-" + indice);
+
+  elemento.className = "estado " + estado;
+
+  elemento.textContent = texto;
+
+  if (detalle !== undefined) {
+
+    $("detalle-" + indice).textContent = detalle;
+
+  }
+
+}
+
+
+function actualizarResumen() {
+
+  const correctas = resultados.filter(
+    r => r.correcto
+  );
+
+  const fallidas = resultados.filter(
+    r => !r.correcto
+  );
+
+  $("correctas").textContent = correctas.length;
+
+  $("fallidas").textContent = fallidas.length;
+
+  $("latencia").textContent = correctas.length
+
+    ? Math.round(
+
+        correctas.reduce(
+          (total, r) => total + r.ms,
+          0
+        ) / correctas.length
+
+      )
+
+    : "—";
+
+  $("progreso").style.width =
+
+    (resultados.length / PRUEBAS.length * 100) + "%";
+
+}
+
+
+/*************************************************
+ * VALIDACION DE RESPUESTAS
+ *************************************************/
+
+function revisarResultado(prueba, datos) {
+
+  if (prueba.accion === "ping") {
+
+    if (
+      datos.entorno !== "Produccion" ||
+      datos.appsScript !== "Conectado"
+    ) {
+
+      throw new Error(
+        "No se confirmó el servidor de producción"
+      );
+
+    }
+
+    return "Cloudflare y Apps Script conectados";
+
+  }
+
+  if (
+    datos.accion !== prueba.accion ||
+    !Object.prototype.hasOwnProperty.call(
+      datos,
+      "resultado"
+    )
+  ) {
+
+    throw new Error("Respuesta incompleta");
+
+  }
+
+  const resultado = datos.resultado;
+
+  if (
+    resultado &&
+    typeof resultado === "object" &&
+    (
+      resultado.ok === false ||
+      resultado.success === false
+    )
+  ) {
+
+    throw new Error(
+      "La función informó un error interno"
+    );
+
+  }
+
+  if (prueba.accion === "obtenerAlbumTV") {
+
+    if (
+      !resultado ||
+      !Array.isArray(resultado.fotos)
+    ) {
+
+      throw new Error(
+        "El álbum no devolvió una lista válida"
+      );
+
+    }
+
+    return resultado.fotos.length +
+      " archivos disponibles";
+
+  }
+
+  if (
+    resultado &&
+    typeof resultado === "object" &&
+    typeof resultado.conectado === "boolean"
+  ) {
+
+    if (!resultado.conectado) {
+
+      throw new Error(
+        "La función informa que el servicio está desconectado"
+      );
+
+    }
+
+    return "Servicio conectado";
+
+  }
+
+  if (Array.isArray(resultado)) {
+
+    return resultado.length + " elementos recibidos";
+
+  }
+
+  if (resultado === null) {
+
+    return "Respuesta válida, sin datos activos";
+
+  }
+
+  return "Respuesta recibida correctamente";
+
+}
+
+
+/*************************************************
+ * EJECUTAR DIAGNOSTICO
+ *************************************************/
+
+async function ejecutarDiagnostico() {
+
+  if (ejecutando) {
+    return;
+  }
+
+  ejecutando = true;
+
+  resultados = [];
+
+  prepararLista();
+
+  actualizarResumen();
+
+  $("ejecutar").disabled = true;
+
+  $("copiar").disabled = true;
+
+  $("mensaje").textContent =
+    "Ejecutando pruebas de producción...";
+
+  const inicioTotal = performance.now();
+
+  try {
+
+    for (
+      let indice = 0;
+      indice < PRUEBAS.length;
+      indice++
+    ) {
+
+      if (!sessionStorage.getItem(CLAVE_SESION)) {
+
+        break;
+
+      }
+
+      const prueba = PRUEBAS[indice];
+
+      actualizarEstado(
+        indice,
+        "ejecutando",
+        "Ejecutando..."
+      );
+
+      const inicio = performance.now();
+
+      try {
+
+        let datos;
+
+        if (prueba.accion === "ping") {
+
+          datos = await solicitar("/ping");
+
+        } else {
+
+          datos = await solicitar("/api", {
+
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+              accion: prueba.accion,
+
+              args: []
+
+            })
+
+          });
+
+        }
+
+        const detalle = revisarResultado(
+          prueba,
+          datos
+        );
+
+        const ms = Math.round(
+          performance.now() - inicio
+        );
+
+        resultados.push({
+
+          prueba: prueba.nombre,
+
+          accion: prueba.accion,
+
+          correcto: true,
+
+          ms: ms,
+
+          detalle: detalle
+
+        });
+
+        actualizarEstado(
+
+          indice,
+
+          "correcto",
+
+          "✓ " + ms + " ms",
+
+          detalle
+
+        );
+
+      } catch (error) {
+
+        const ms = Math.round(
+          performance.now() - inicio
+        );
+
+        const detalle = error.name === "AbortError"
+
+          ? "Tiempo de espera agotado"
+
+          : error.message;
+
+        resultados.push({
+
+          prueba: prueba.nombre,
+
+          accion: prueba.accion,
+
+          correcto: false,
+
+          ms: ms,
+
+          detalle: detalle
+
+        });
+
+        actualizarEstado(
+
+          indice,
+
+          "error",
+
+          "✕ Error",
+
+          detalle
+
+        );
+
+      }
+
+      actualizarResumen();
+
+    }
+
+    const correctas = resultados.filter(
+      r => r.correcto
+    ).length;
+
+    const segundos = (
+
+      (performance.now() - inicioTotal) / 1000
+
+    ).toFixed(2);
+
+    $("mensaje").textContent =
+
+      "Diagnóstico finalizado: " +
+
+      correctas + "/" + PRUEBAS.length +
+
+      " pruebas correctas. Tiempo total: " +
+
+      segundos + " segundos.";
+
+  } finally {
+
+    ejecutando = false;
+
+    $("ejecutar").disabled =
+      !sessionStorage.getItem(CLAVE_SESION);
+
+    $("copiar").disabled =
+      resultados.length === 0;
+
+  }
+
+}
+
+
+/*************************************************
+ * COPIAR RESULTADOS
+ *************************************************/
+
+$("copiar").addEventListener("click", async () => {
+
+  const correctas = resultados.filter(
+    r => r.correcto
+  ).length;
+
+  const informe = {
+
+    proyecto: "Posada Perrona TV 2026",
+
+    version: "2.0.0",
+
+    entorno: "Produccion",
+
+    fecha: new Date().toISOString(),
+
+    correctas: correctas,
+
+    fallidas: resultados.length - correctas,
+
+    pendientes: PRUEBAS.length - resultados.length,
+
+    total: PRUEBAS.length,
+
+    latenciaPromedioMS: $("latencia").textContent,
+
+    pruebas: resultados
+
+  };
+
+  try {
+
+    await navigator.clipboard.writeText(
+
+      JSON.stringify(informe, null, 2)
+
+    );
+
+    $("copiar").textContent = "✓ Resultados copiados";
+
+    setTimeout(() => {
+
+      $("copiar").textContent = "Copiar resultados";
+
+    }, 2000);
+
+  } catch {
+
+    $("mensaje").textContent =
+      "No se pudo copiar. Comparte una captura de pantalla.";
+
+  }
+
+});
+
+
+/*************************************************
+ * INICIALIZACION
+ *************************************************/
+
+$("ejecutar").addEventListener(
+
+  "click",
+
+  ejecutarDiagnostico
+
+);
+
+prepararLista();
+
+verificarSesion();
+
+</script>
+
+</body>
+</html>
