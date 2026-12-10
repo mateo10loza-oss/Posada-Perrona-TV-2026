@@ -2,229 +2,743 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101010">
-  <title>Posada Perrona TV 2026</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="referrer" content="no-referrer">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>Posada Perrona TV 2026</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(
-        ellipse at top, #20352c, #101010 65%
-      );
-      color: white;
-      font-family: Arial, sans-serif;
-      padding: 24px;
-    }
+<style>
 
-    .panel {
-      width: 100%;
-      max-width: 550px;
-      padding: 35px;
-      background: #191919;
-      border: 1px solid #d8b56e;
-      border-radius: 24px;
-      text-align: center;
-      box-shadow: 0 20px 80px #0008;
-    }
+:root {
+  --oro: #d8b56e;
+  --fondo: #101010;
+  --panel: #191919;
+  --texto: #ffffff;
+  --secundario: #999999;
+  --verde: #4ade80;
+  --rojo: #f87171;
+}
 
-    .logo {
-      font-size: 55px;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    h1 {
-      color: #d8b56e;
-    }
+[hidden] {
+  display: none !important;
+}
 
-    p {
-      color: #aaa;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: var(--texto);
+  background: radial-gradient(
+    ellipse at top,
+    #20382d,
+    #101010 65%
+  );
+}
 
-    .estado {
-      margin: 25px 0;
-      padding: 18px;
-      border-radius: 12px;
-      background: #242424;
-      text-align: left;
-      line-height: 1.8;
-    }
+.panel {
+  width: 100%;
+  max-width: 460px;
+  padding: 35px;
+  border: 1px solid var(--oro);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 20px 80px #0008;
+  animation: entrada .6s ease;
+}
 
-    .correcto {
-      color: #4ade80;
-    }
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    .pendiente {
-      color: #eab308;
-    }
+.encabezado {
+  text-align: center;
+}
 
-    .error {
-      color: #f87171;
-    }
+.logo {
+  font-size: 55px;
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background: #d8b56e;
-      color: #101010;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+h1 {
+  color: var(--oro);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
 
-    button:disabled {
-      opacity: .5;
-      cursor: wait;
-    }
+h2 {
+  font-size: 20px;
+}
 
-    #detalle {
-      font-size: 12px;
-      overflow-wrap: anywhere;
-    }
+.subtitulo {
+  color: var(--secundario);
+  font-size: 14px;
+}
 
-    footer {
-      margin-top: 25px;
-      color: #888;
-      font-size: 12px;
-    }
-  </style>
+.separador {
+  height: 1px;
+  background: #d8b56e33;
+  margin: 25px 0;
+}
+
+.seguridad {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.seguridad .icono {
+  font-size: 38px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #bbbbbb;
+  margin-bottom: 10px;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  border: 1px solid #444;
+  background: #242424;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.campo:focus-within {
+  border-color: var(--oro);
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+
+.mostrar {
+  border: none;
+  background: transparent;
+  color: #aaaaaa;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.boton {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--oro);
+  color: #101010;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.boton:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.boton:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.mensaje {
+  padding: 13px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error {
+  color: var(--rojo);
+  background: #f8717115;
+  border: 1px solid #f8717144;
+}
+
+.correcto {
+  color: var(--verde);
+  background: #4ade8015;
+  border: 1px solid #4ade8044;
+}
+
+.info {
+  color: var(--oro);
+  background: #d8b56e15;
+  border: 1px solid #d8b56e44;
+}
+
+.conexion {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.opcion {
+  display: block;
+  width: 100%;
+  padding: 22px;
+  margin-top: 14px;
+  background: #242424;
+  border: 1px solid #444;
+  border-radius: 14px;
+  color: white;
+  text-align: left;
+}
+
+.opcion:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.opcion strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.opcion span {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.sesion {
+  color: var(--verde);
+  background: #4ade8010;
+  border: 1px solid #4ade8033;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.salir {
+  background: transparent;
+  color: var(--rojo);
+  border: 1px solid #f8717144;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-  <main class="panel">
+<main class="panel">
 
+  <header class="encabezado">
     <div class="logo">🎄</div>
-
     <h1>Posada Perrona TV</h1>
+    <p class="subtitulo">
+      2026 · Centro de control
+    </p>
+  </header>
 
-    <p>2026 · Versión 2.0</p>
+  <div class="separador"></div>
 
-    <div class="estado">
+  <!-- VERIFICACION INICIAL -->
 
-      <div class="correcto">
-        ● GitHub Pages funcionando
-      </div>
+  <section id="cargando">
+    <div class="seguridad">
+      <h2>Verificando sesión...</h2>
+      <p class="subtitulo">
+        Comprobando acceso al servidor.
+      </p>
+    </div>
+  </section>
 
-      <div id="cloudflare" class="pendiente">
-        ● Comprobando Cloudflare...
-      </div>
+  <!-- INICIO DE SESION -->
 
-      <div id="conexion" class="pendiente">
-        ● Comprobando comunicación...
-      </div>
+  <section id="login" hidden>
 
-      <div id="appsScript" class="pendiente">
-        ● Apps Script pendiente
-      </div>
-
-      <div id="autenticacion" class="pendiente">
-        ● Autenticación pendiente
-      </div>
-
+    <div class="seguridad">
+      <div class="icono">🔐</div>
+      <h2>Acceso privado</h2>
+      <p class="subtitulo">
+        Introduce tu contraseña para continuar.
+      </p>
     </div>
 
-    <button id="boton" onclick="comprobar()">
-      Comprobar conexión
+    <form id="formLogin">
+
+      <label for="password">
+        Contraseña de administrador
+      </label>
+
+      <div class="campo">
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Introduce tu contraseña"
+          autocomplete="current-password"
+          maxlength="1024"
+          required
+        >
+
+        <button
+          type="button"
+          class="mostrar"
+          id="mostrarPassword"
+          aria-label="Mostrar contraseña"
+        >
+          Mostrar
+        </button>
+
+      </div>
+
+      <button
+        type="submit"
+        class="boton"
+        id="botonLogin"
+      >
+        Iniciar sesión
+      </button>
+
+    </form>
+
+    <div
+      id="mensajeLogin"
+      class="mensaje"
+      role="status"
+      hidden
+    ></div>
+
+    <p class="conexion">
+      🔒 Conexión cifrada HTTPS
+    </p>
+
+  </section>
+
+  <!-- MENU PRINCIPAL -->
+
+  <section id="menu" hidden>
+
+    <div class="sesion">
+      ● Sesión de administrador activa
+      <br>
+      <span id="expiracion"></span>
+    </div>
+
+    <button class="opcion" disabled>
+      <strong>⚙️ Administrador</strong>
+      <span>
+        Control multimedia, escenas y configuración.
+        Migración pendiente.
+      </span>
     </button>
 
-    <p id="detalle"></p>
+    <button class="opcion" disabled>
+      <strong>📺 Modo televisión</strong>
+      <span>
+        Pantalla multimedia de la posada.
+        Migración pendiente.
+      </span>
+    </button>
 
-    <footer>
-      Posada Perrona 2026 · Sistema multimedia
-    </footer>
+    <button
+      class="boton"
+      id="verificarSesion"
+    >
+      Comprobar sesión
+    </button>
 
-  </main>
+    <div
+      id="mensajeMenu"
+      class="mensaje"
+      role="status"
+      hidden
+    ></div>
 
-  <script>
-    const API =
-      "https://posada-perrona-tv-api.mateo10loza.workers.dev/";
+    <button
+      class="boton salir"
+      id="cerrarSesion"
+    >
+      Cerrar sesión
+    </button>
 
-    function estado(id, texto, clase) {
-      const elemento = document.getElementById(id);
-      elemento.textContent = "● " + texto;
-      elemento.className = clase;
+  </section>
+
+  <footer>
+    Posada Perrona 2026 · V2.0
+  </footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+const API =
+  "https://posada-perrona-tv-api.mateo10loza.workers.dev";
+
+const CLAVE_SESION = "posada_tv_session_v2";
+
+const $ = id => document.getElementById(id);
+
+let temporizadorSesion = null;
+
+function mostrarPantalla(nombre) {
+  ["cargando", "login", "menu"].forEach(id => {
+    $(id).hidden = id !== nombre;
+  });
+}
+
+function mensaje(id, texto, tipo) {
+  const elemento = $(id);
+
+  elemento.textContent = texto;
+  elemento.className = "mensaje " + tipo;
+  elemento.hidden = false;
+}
+
+function limpiarMensaje(id) {
+  $(id).hidden = true;
+  $(id).textContent = "";
+}
+
+function obtenerToken() {
+  return sessionStorage.getItem(CLAVE_SESION);
+}
+
+async function solicitar(ruta, opciones = {}) {
+
+  const controlador = new AbortController();
+
+  const tiempo = setTimeout(() => {
+    controlador.abort();
+  }, 15000);
+
+  try {
+
+    const respuesta = await fetch(API + ruta, {
+      ...opciones,
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "error",
+      signal: controlador.signal
+    });
+
+    const datos = await respuesta.json();
+
+    return {
+      status: respuesta.status,
+      datos: datos
+    };
+
+  } finally {
+    clearTimeout(tiempo);
+  }
+
+}
+
+function mostrarLogin() {
+  clearTimeout(temporizadorSesion);
+  mostrarPantalla("login");
+}
+
+function mostrarMenu(datos) {
+
+  limpiarMensaje("mensajeMenu");
+
+  const fecha = new Date(datos.expiracion);
+
+  $("expiracion").textContent =
+    "Válida hasta: " +
+    fecha.toLocaleString("es-MX");
+
+  mostrarPantalla("menu");
+
+  clearTimeout(temporizadorSesion);
+
+  temporizadorSesion = setTimeout(() => {
+    finalizarSesion("Tu sesión ha expirado.");
+  }, Math.max(0, datos.expiracion - Date.now()));
+
+}
+
+async function comprobarSesion(manual = false) {
+
+  const token = obtenerToken();
+
+  if (!token) {
+    mostrarLogin();
+    return false;
+  }
+
+  try {
+
+    const resultado = await solicitar("/sesion", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (
+      resultado.status === 200 &&
+      resultado.datos.ok === true &&
+      resultado.datos.autenticado === true &&
+      resultado.datos.rol === "admin" &&
+      Number.isFinite(resultado.datos.expiracion) &&
+      resultado.datos.expiracion > Date.now()
+    ) {
+
+      mostrarMenu(resultado.datos);
+
+      if (manual) {
+        mensaje(
+          "mensajeMenu",
+          "Sesión verificada correctamente.",
+          "correcto"
+        );
+      }
+
+      return true;
     }
 
-    async function comprobar() {
-      const boton = document.getElementById("boton");
-      const detalle = document.getElementById("detalle");
+    if (resultado.status === 401) {
+      finalizarSesion(
+        "Sesión inválida o expirada."
+      );
+      return false;
+    }
 
-      boton.disabled = true;
-      detalle.textContent = "";
+    throw new Error("No se pudo validar la sesión");
 
-      estado("cloudflare",
-        "Comprobando Cloudflare...", "pendiente");
+  } catch {
 
-      estado("conexion",
-        "Comprobando comunicación...", "pendiente");
+    mostrarLogin();
 
-      const inicio = performance.now();
+    mensaje(
+      "mensajeLogin",
+      "No fue posible comprobar la sesión. " +
+      "Intenta nuevamente.",
+      "error"
+    );
 
-      try {
-        const respuesta = await fetch(API, {
-          method: "GET",
-          cache: "no-store",
-          signal: AbortSignal.timeout(15000)
-        });
+    return false;
+  }
 
-        if (!respuesta.ok) {
-          throw new Error("HTTP " + respuesta.status);
-        }
+}
 
-        const datos = await respuesta.json();
+$("formLogin").addEventListener(
+  "submit",
+  async evento => {
 
-        if (datos.ok !== true) {
-          throw new Error("Respuesta inválida");
-        }
+    evento.preventDefault();
 
-        estado("cloudflare",
-          "Cloudflare conectado", "correcto");
+    limpiarMensaje("mensajeLogin");
 
-        if (datos.github === "Conectado") {
-          estado("conexion",
-            "GitHub y Cloudflare conectados",
-            "correcto");
-        } else {
-          estado("conexion",
-            "Origen pendiente de verificar",
-            "pendiente");
-        }
+    const password = $("password").value;
 
-        const latencia = Math.round(
-          performance.now() - inicio
+    if (!password) {
+      return;
+    }
+
+    $("botonLogin").disabled = true;
+    $("botonLogin").textContent =
+      "Verificando acceso...";
+
+    try {
+
+      const resultado = await solicitar("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          password: password
+        })
+      });
+
+      $("password").value = "";
+
+      if (resultado.status === 429) {
+
+        mensaje(
+          "mensajeLogin",
+          "Demasiados intentos. Espera un minuto.",
+          "error"
         );
 
-        detalle.textContent =
-          "Tiempo de respuesta: " + latencia + " ms" +
-          " · Versión: " + datos.version;
-
-      } catch (error) {
-        estado("cloudflare",
-          "Error de conexión", "error");
-
-        estado("conexion",
-          "Comunicación no disponible", "error");
-
-        detalle.textContent = error.message;
-
-      } finally {
-        boton.disabled = false;
+        return;
       }
+
+      if (resultado.status === 401) {
+
+        mensaje(
+          "mensajeLogin",
+          "Contraseña incorrecta.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (resultado.status === 503) {
+
+        mensaje(
+          "mensajeLogin",
+          "Servicio temporalmente no disponible.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (
+        resultado.status !== 200 ||
+        resultado.datos.ok !== true ||
+        typeof resultado.datos.token !== "string"
+      ) {
+        throw new Error("Respuesta inválida");
+      }
+
+      sessionStorage.setItem(
+        CLAVE_SESION,
+        resultado.datos.token
+      );
+
+      await comprobarSesion();
+
+    } catch {
+
+      mensaje(
+        "mensajeLogin",
+        "No fue posible conectar con el servidor.",
+        "error"
+      );
+
+    } finally {
+
+      $("password").value = "";
+      $("botonLogin").disabled = false;
+      $("botonLogin").textContent = "Iniciar sesión";
+
     }
 
-    comprobar();
-  </script>
+  }
+);
+
+$("mostrarPassword").addEventListener(
+  "click",
+  () => {
+
+    const campo = $("password");
+    const visible = campo.type === "text";
+
+    campo.type = visible ? "password" : "text";
+
+    $("mostrarPassword").textContent =
+      visible ? "Mostrar" : "Ocultar";
+
+    $("mostrarPassword").setAttribute(
+      "aria-label",
+      visible
+        ? "Mostrar contraseña"
+        : "Ocultar contraseña"
+    );
+
+  }
+);
+
+function finalizarSesion(texto) {
+
+  sessionStorage.removeItem(CLAVE_SESION);
+
+  clearTimeout(temporizadorSesion);
+
+  $("password").value = "";
+  $("password").type = "password";
+  $("mostrarPassword").textContent = "Mostrar";
+  $("mostrarPassword").setAttribute(
+    "aria-label",
+    "Mostrar contraseña"
+  );
+
+  mostrarLogin();
+
+  mensaje(
+    "mensajeLogin",
+    texto || "Sesión cerrada correctamente.",
+    "info"
+  );
+
+}
+
+$("cerrarSesion").addEventListener(
+  "click",
+  () => finalizarSesion()
+);
+
+$("verificarSesion").addEventListener(
+  "click",
+  async () => {
+
+    $("verificarSesion").disabled = true;
+
+    try {
+      await comprobarSesion(true);
+    } finally {
+      $("verificarSesion").disabled = false;
+    }
+
+  }
+);
+
+comprobarSesion();
+
+</script>
 
 </body>
 </html>
