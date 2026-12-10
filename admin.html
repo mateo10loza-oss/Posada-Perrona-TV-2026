@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Posada Perrona | Administración</title>
+
+  <style>
+
+    :root {
+      --fondo: #0c0c0c;
+      --panel: #161616;
+      --campo: #202020;
+      --borde: #343434;
+      --dorado: #dfc28a;
+      --texto: #f5f5f5;
+      --secundario: #999999;
+      --verde: #1ed760;
+      --rojo: #ff0033;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* ENCABEZADO */
+
+    .encabezado {
+      background: #111;
+      border-bottom: 1px solid var(--borde);
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .marca h1 {
+      margin: 0;
+      color: var(--dorado);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
+    }
+
+    .marca p {
+      margin: 8px 0 0;
+      color: var(--secundario);
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .conexion {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--secundario);
+      font-size: 12px;
+    }
+
+    .punto {
+      width: 9px;
+      height: 9px;
+      background: #777;
+      border-radius: 50%;
+    }
+
+    .punto.activo {
+      background: var(--verde);
+      box-shadow: 0 0 9px #1ed76066;
+    }
+
+    /* DISTRIBUCIÓN */
+
+    .contenedor {
+      max-width: 1500px;
+      margin: auto;
+      padding: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .columna {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .tarjeta {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .tarjeta h2 {
+      color: var(--dorado);
+      font-size: 18px;
+      font-weight: normal;
+      margin: 0 0 20px;
+    }
+
+    .descripcion {
+      color: var(--secundario);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .separador {
+      height: 1px;
+      background: var(--borde);
+      margin: 20px 0;
+    }
+
+    /* CAMPOS */
+
+    .campo {
+      margin-top: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #ccc;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      background: var(--campo);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      padding: 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--dorado);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--dorado);
+    }
+
+    .fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* SELECTOR MULTIMEDIA */
+
+    .modos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .modo {
+      background: #202020;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      color: white;
+      padding: 18px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: .2s;
+    }
+
+    .modo:hover {
+      background: #292929;
+    }
+
+    .modo.seleccionado {
+      border-color: var(--dorado);
+      background: #29271f;
+    }
+
+    .modo[data-modo="spotify"].seleccionado {
+      border-color: var(--verde);
+      background: #14291c;
+    }
+
+    .modo[data-modo="youtube"].seleccionado {
+      border-color: var(--rojo);
+      background: #2c161b;
+    }
+
+    .modo svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .modo-icono {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .modo small {
+      color: var(--secundario);
+      font-size: 10px;
+    }
+
+    /* INTERRUPTORES */
+
+    .interruptor {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .interruptor input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .interruptor span {
+      position: absolute;
+      inset: 0;
+      background: #444;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .interruptor span:before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: .2s;
+    }
+
+    .interruptor input:checked + span {
+      background: #238b4b;
+    }
+
+    .interruptor input:checked + span:before {
+      transform: translateX(22px);
+    }
+
+    .interruptor input:focus-visible + span {
+      outline: 2px solid var(--dorado);
+    }
+
+    /* ANUNCIOS RÁPIDOS */
+
+    .anuncios-rapidos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .rapido {
+      background: #222;
+      color: #ddd;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 11px;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .rapido:hover {
+      border-color: var(--dorado);
+      background: #302b21;
+    }
+
+    /* BOTONES */
+
+    .boton {
+      border: 1px solid var(--borde);
+      background: #252525;
+      color: white;
+      border-radius: 9px;
+      padding: 13px 18px;
+      transition: .2s;
+    }
+
+    .boton:hover:not(:disabled) {
+      background: #333;
+    }
+
+    .boton-principal {
+      background: var(--dorado);
+      border-color: var(--dorado);
+      color: #111;
+      font-weight: bold;
+    }
+
+    .boton-principal:hover:not(:disabled) {
+      background: #f0d7a4;
+    }
+
+    .boton-peligro {
+      color: #ff9999;
+    }
+
+    .botones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .botones .boton-principal {
+      flex: 1;
+    }
+
+    /* VISTA PREVIA */
+
+    .vista-previa {
+      background: #0c0c0c;
+      border: 1px solid #39352c;
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background .2s;
+    }
+
+    .vista-previa.verde {
+      background: #081710;
+    }
+
+    .previa-encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .previa-marca {
+      font-family: Georgia, serif;
+      color: var(--dorado);
+      font-size: 19px;
+    }
+
+    .previa-submarca {
+      color: #999;
+      font-size: 7px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .previa-hora {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .previa-contenido {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 9px;
+      min-height: 220px;
+    }
+
+    .previa-panel {
+      background: #181818;
+      border: 1px solid #35312a;
+      border-radius: 9px;
+      overflow: hidden;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .verde .previa-panel {
+      background: #10251b;
+    }
+
+    .previa-titulo {
+      padding: 10px;
+      font-size: 11px;
+      color: var(--dorado);
+    }
+
+    .previa-interior {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      gap: 10px;
+      background: #090909;
+      text-align: center;
+    }
+
+    .previa-icono {
+      font-size: 35px;
+    }
+
+    .previa-texto {
+      color: #999;
+      font-size: 10px;
+    }
+
+    .previa-anuncio {
+      background: #591c24;
+      border: 1px solid #806447;
+      border-radius: 9px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .verde .previa-anuncio {
+      background: #254332;
+    }
+
+    .previa-anuncio small {
+      color: var(--dorado);
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .previa-anuncio h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 23px;
+      margin: 8px 0 0;
+      overflow-wrap: anywhere;
+    }
+
+    .previa-pie {
+      color: #888;
+      font-size: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ESTADO */
+
+    .estado {
+      padding: 13px;
+      background: #202020;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .estado.exito {
+      background: #14291c;
+      border-color: #285c39;
+      color: #80e8a2;
+    }
+
+    .estado.error {
+      background: #301719;
+      border-color: #633035;
+      color: #ffaaaa;
+    }
+
+    .estado.pendiente {
+      background: #2c2517;
+      border-color: #665333;
+      color: var(--dorado);
+    }
+
+    .dato {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid #292929;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .dato:last-child {
+      border-bottom: none;
+    }
+
+    .dato strong {
+      color: white;
+      font-weight: normal;
+      text-align: right;
+    }
+
+    .pie {
+      text-align: center;
+      color: #666;
+      font-size: 10px;
+      letter-spacing: 2px;
+      padding: 25px;
+    }
+
+    @media (max-width: 950px) {
+
+      .contenedor {
+        grid-template-columns: 1fr;
+        padding: 15px;
+      }
+
+      .encabezado {
+        padding: 20px;
+      }
+
+      .marca h1 {
+        font-size: 24px;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tarjeta {
+        padding: 15px;
+      }
+
+      .modos {
+        gap: 5px;
+      }
+
+      .modo {
+        padding: 12px 4px;
+        font-size: 12px;
+      }
+
+      .previa-contenido {
+        min-height: 170px;
+      }
+
+    }
+
+  
+    .remoto { margin-top:18px; padding:15px; border:1px solid var(--borde); border-radius:12px; background:#111; }
+    .remoto .botones { margin:12px 0; }
+    .remoto .boton { padding:10px 12px; }
+    .remoto .activo { color:var(--verde); border-color:var(--verde); }
+    .musica-actual { display:flex; gap:14px; align-items:center; margin:12px 0; }
+    .musica-actual img { width:76px; height:76px; object-fit:contain; border-radius:7px; }
+    .musica-actual div { min-width:0; overflow-wrap:anywhere; }
+    .progreso-remoto { height:5px; background:#333; border-radius:5px; overflow:hidden; }
+    .progreso-remoto div { height:100%; background:var(--verde); width:0; }
+
+    /* Barra de guardado permanente */
+    body { padding-bottom: calc(155px + env(safe-area-inset-bottom, 0px)); }
+    .barra-guardar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+      background: #161616; border-top: 1px solid #665333;
+      box-shadow: 0 -6px 24px #0008;
+      padding: 12px 25px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .barra-guardar-interior { max-width: 1450px; margin: auto; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+    .barra-guardar .estado { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .barra-guardar .boton { flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .barra-guardar { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+      .barra-guardar-interior { flex-direction: column; align-items: stretch; gap: 6px; }
+      .barra-guardar .estado { padding: 7px 10px; }
+      body { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+    }
+   #comunicacionV10 input[type="datetime-local"], #comunicacionV10 input[type="number"] {background:var(--campo);color:var(--texto);border:1px solid var(--borde);padding:10px;border-radius:8px;width:100%;} #comunicacionV10 label{margin-top:12px;} </style>
+
+<style>.contenedor.panel11{grid-template-columns:220px minmax(0,1fr);max-width:1450px}.nav11{position:sticky;top:15px;display:flex;flex-direction:column;gap:7px}.nav11 button{background:#202329;color:#eee;border:1px solid #444;border-radius:9px;text-align:left;padding:13px;font:inherit;cursor:pointer}.nav11 button[aria-current=true]{border-color:#d9b66c;color:#f2d18d;background:#383024}.nav11 button[data-nav=emergencia]{background:#76252b;color:white}.contenido11{min-width:0}.contenido11 [data-panel]>.tarjeta{margin:16px 0}.contenido11 [hidden]{display:none!important}.quick11{display:flex;flex-wrap:wrap;gap:10px}.contenido11 label{display:block;margin-top:12px}.contenido11 input[type=checkbox]{width:auto;accent-color:#d9b66c}.contenido11 #estadoCom11{font-size:13px;color:#d9b66c}@media(max-width:750px){.contenedor.panel11{grid-template-columns:1fr;padding:12px}.nav11{position:static;flex-direction:row;flex-wrap:wrap}.nav11 button{padding:9px}}</style><style>#escPreview12{position:relative;isolation:isolate;container-type:inline-size;padding:5% 7%!important;gap:1cqw}#previewDecor13{position:absolute;inset:0;z-index:-1;opacity:.65;pointer-events:none}#previewDecor13 svg{width:100%;height:100%}#escPreview12:after{content:'';position:absolute;inset:3%;border:3px double #d8b56e99;pointer-events:none}#escPreview12>small{font-size:1.3cqw;letter-spacing:.3em}#escPT12{margin:1cqw 0!important;font-weight:normal;line-height:1.08}#escPS12{font-size:2cqw;margin:0}#escPQ12{width:65%;padding:1cqw 2cqw;border:1px solid #d8b56e88;border-radius:8px;background:#080d10bb;font-size:1.7cqw;margin-top:1cqw!important}#escCanvas12{flex:none;aspect-ratio:1}#escPText12{flex:1;text-align:left}</style></head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+
+  <header class="encabezado">
+
+    <div class="marca">
+      <h1>Posada Perrona</h1>
+      <p>CENTRO DE ADMINISTRACIÓN · 2026</p>
+    </div>
+
+    <div class="conexion">
+      <span id="puntoConexion" class="punto"></span>
+      <span id="estadoConexion">Conectando...</span>
+    </div>
+
+  </header>
+
+
+  <main class="contenedor panel11"><nav class="nav11" aria-label="Secciones"><button type="button" data-nav="inicio" onclick="irPanel11('inicio')">Inicio</button><button type="button" data-nav="multimedia" onclick="irPanel11('multimedia')">Multimedia</button><button type="button" data-nav="album" onclick="irPanel11('album')">Álbum</button><button type="button" data-nav="anuncios" onclick="irPanel11('anuncios')">Anuncios</button><button type="button" data-nav="qr" onclick="irPanel11('qr')">Código QR</button><button type="button" data-nav="escenas" onclick="irPanel11('escenas')">Escenas especiales</button><button type="button" data-nav="pantalla" onclick="irPanel11('pantalla')">Pantalla</button><button type="button" data-nav="apariencia" onclick="irPanel11('apariencia')">Apariencia</button><button type="button" data-nav="efectos" onclick="irPanel11('efectos')">Efectos</button><button type="button" data-nav="perfiles" onclick="irPanel11('perfiles')">Perfiles</button><button type="button" data-nav="diagnostico" onclick="irPanel11('diagnostico')">Diagnóstico</button><button type="button" data-nav="emergencia" onclick="irPanel11('emergencia')">Emergencia</button></nav><div class="contenido11"><p id="estadoCom11" role="status">Comunicación: cargando…</p><div data-panel="inicio" ><h1>Inicio</h1><section class="tarjeta"><h2>Accesos rápidos</h2><div class="quick11"><button type="button" class="boton" onclick="irPanel11('qr')">Código QR</button><button type="button" class="boton" onclick="irPanel11('anuncios')">Anuncios</button><button type="button" class="boton" onclick="irPanel11('album')">Álbum</button><button type="button" class="boton" onclick="irPanel11('pantalla')">Pantalla</button><button type="button" class="boton" onclick="irPanel11('emergencia')">Emergencia</button></div></section><section class="tarjeta">
+<div class="fila">
+<h2>Vista previa</h2>
+<span class="descripcion">
+            SIMULACIÓN
+          </span>
+</div>
+<div class="vista-previa" id="vistaPrevia">
+<div class="previa-encabezado">
+<div>
+<div class="previa-marca">
+                Posada Perrona
+              </div>
+<div class="previa-submarca">
+                NAVIDAD · 2026
+              </div>
+</div>
+<div class="previa-hora" id="previaHora">
+              00:00
+            </div>
+</div>
+<div class="previa-contenido" id="previaContenido">
+<div class="previa-panel" id="previaMultimedia">
+<div class="previa-titulo" id="previaTituloMultimedia">
+                Spotify
+              </div>
+<div class="previa-interior">
+<div class="previa-icono" id="previaIconoMultimedia">
+                  🎵
+                </div>
+<div class="previa-texto" id="previaTextoMultimedia">
+                  Canción actual y fila
+                </div>
+</div>
+</div>
+<div class="previa-panel">
+<div class="previa-titulo">
+                📷 Álbum en vivo
+              </div>
+<div class="previa-interior">
+<div class="previa-icono">
+                  📸
+                </div>
+<div class="previa-texto">
+                  Los mejores momentos
+                </div>
+<div class="previa-texto" id="previaIntervalo">
+                  8 segundos por foto
+                </div>
+</div>
+</div>
+</div>
+<div class="previa-anuncio" id="previaAnuncio">
+<small id="previaSubtitulo">
+              Próxima actividad
+            </small>
+<h3>
+<span id="previaIcono">🥂</span>
+<span id="previaTitulo">
+                El brindis
+              </span>
+</h3>
+</div>
+<div class="previa-pie">
+<span>● Posada Perrona</span>
+<span>TV · 2026</span>
+</div>
+</div>
+<p class="descripcion">
+          La vista previa representa los cambios
+          seleccionados. Presiona Aplicar cambios
+          para guardarlos en el servidor.
+        </p>
+</section></div><div data-panel="multimedia" hidden><h1>Multimedia</h1><section class="tarjeta">
+<h2>Multimedia</h2>
+<div class="modos">
+<button class="modo seleccionado" data-modo="spotify" onclick="seleccionarModo('spotify')" type="button">
+<svg viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="#1ed760" r="12"></circle>
+<path d="M5 9 Q12 5 19 10
+                       M6 13 Q12 9 18 13
+                       M8 16 Q12 13 16 16" fill="none" stroke="#121212" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+
+            Spotify
+            <small>Música en vivo</small>
+</button>
+<button class="modo" data-modo="youtube" onclick="seleccionarModo('youtube')" type="button">
+<svg viewbox="0 0 48 48">
+<rect fill="#ff0033" height="30" rx="9" width="44" x="2" y="9"></rect>
+<path d="M19 16 L33 24 L19 32 Z" fill="white"></path>
+</svg>
+
+            YouTube
+            <small>Videos musicales</small>
+</button>
+<button class="modo" data-modo="album" onclick="seleccionarModo('album')" type="button">
+<span class="modo-icono">📷</span>
+
+            Solo álbum
+            <small>Fotografías</small>
+</button>
+</div>
+<div class="campo" id="opcionesSpotify">
+<p class="descripcion">
+            La televisión mostrará la canción actual,
+            la portada y la fila de reproducción de
+            tu cuenta de Spotify.
+          </p>
+<button class="boton" onclick="comprobarSpotify()" type="button">
+            Comprobar conexión de Spotify
+          </button>
+<p class="descripcion" id="estadoSpotify">
+</p>
+<div class="remoto" id="controlSpotify">
+<div class="fila"><strong>Control remoto Spotify</strong><button class="boton" onclick="consultarControlSpotify()">Actualizar</button></div>
+<div class="musica-actual"><img alt="Portada" class="oculto" id="controlPortada"/><div><strong id="controlCancion">Esperando Spotify</strong><p class="descripcion" id="controlArtista"></p></div></div>
+<div class="progreso-remoto"><div id="controlProgreso"></div></div>
+<div class="fila descripcion"><span id="controlTiempo">0:00</span><span id="controlDuracion">0:00</span></div>
+<div class="botones">
+<button class="boton" data-sp="previous" onclick="ordenSpotify('previous')">⏮ Anterior</button>
+<button class="boton" data-sp="play" id="controlPlay" onclick="ordenSpotify(estadoControl?.reproduciendo?'pause':'play')">▶ Reproducir</button>
+<button class="boton" data-sp="next" onclick="ordenSpotify('next')">Siguiente ⏭</button>
+<button class="boton" data-sp="reiniciar" onclick="ordenSpotify('reiniciar')">↺ Reiniciar</button>
+<button class="boton" data-sp="aleatorio" id="controlAleatorio" onclick="ordenSpotify('aleatorio',!estadoControl?.aleatorio)">Aleatorio</button>
+<button class="boton" data-sp="repeticion" id="controlRepeticion" onclick="ordenSpotify('repeticion',({off:'context',context:'track',track:'off'})[estadoControl?.repeticion]||'off')">Repetición</button>
+</div>
+<label for="controlDispositivo">Dispositivo de Spotify</label><select id="controlDispositivo"></select>
+<button class="boton campo" id="controlTransferir" onclick="ordenSpotify('dispositivo',valor('controlDispositivo'))">Transferir reproducción</button>
+<div class="campo fila"><label for="controlVolumen">Volumen del dispositivo activo</label><strong id="controlVolumenTexto">—</strong></div>
+<input id="controlVolumen" max="100" min="0" onchange="ordenSpotify('volumen',Number(this.value))" oninput="texto('controlVolumenTexto',this.value+'%')" type="range" value="100"/>
+<button class="boton" id="controlMute" onclick="alternarSilencioSpotify()">Silenciar</button>
+<p class="descripcion" id="controlNota"></p><p class="estado" id="controlMensaje" role="status">Consultando…</p>
+</div>
+</div>
+<div class="campo oculto" id="opcionesYoutube">
+<label for="youtube">
+            Enlace o ID del video
+          </label>
+<input id="youtube" placeholder="https://www.youtube.com/watch?v=..." type="text"/>
+<p class="descripcion">
+            Puedes pegar un enlace normal de YouTube,
+            un enlace corto o el ID del video.
+          </p>
+<div class="remoto" id="controlYoutube">
+<strong>Control remoto YouTube</strong>
+<p class="descripcion">Aplica primero el modo YouTube y el video. Las órdenes se envían a la TV, no al navegador del administrador.</p>
+<div class="botones">
+<button class="boton" data-yt="" onclick="ordenYoutube('play')">▶ Reproducir</button><button class="boton" data-yt="" onclick="ordenYoutube('pause')">Ⅱ Pausar</button><button class="boton" data-yt="" onclick="ordenYoutube('stop')">■ Detener</button><button class="boton" data-yt="" onclick="ordenYoutube('reiniciar')">↺ Reiniciar</button>
+<button class="boton" data-yt="" onclick="ordenYoutube('silenciar')">Silenciar</button><button class="boton" data-yt="" onclick="ordenYoutube('activarSonido')">Activar sonido</button>
+</div>
+<div class="fila"><label for="ytVolumen">Volumen</label><strong id="ytVolumenTexto">Sin configurar</strong></div>
+<input data-yt="" id="ytVolumen" max="100" min="0" onchange="ordenYoutube('volumen',Number(this.value))" oninput="texto('ytVolumenTexto',this.value+'%')" type="range" value="100"/>
+<div style="margin:12px 0"><p id="ytEstado131" role="status">Esperando señal de YouTube…</p><p id="ytTiempo131">—</p><progress id="ytProgreso131" max="1" value="0" style="width:100%"></progress><p class="descripcion" id="ytDetalle131"></p></div>
+<p class="estado" id="ytMensaje" role="status">Esperando órdenes.</p>
+</div>
+</div>
+<div class="campo oculto" id="opcionesAlbum">
+<p class="descripcion">
+            Modo de presentación de fotografías
+            a pantalla completa.
+            Disponible en TV; fotografías pendientes de conectar.
+          </p>
+</div>
+</section></div><div data-panel="album" hidden><h1>Álbum</h1><section class="tarjeta">
+<h2>Álbum de fotografías</h2>
+<div style="margin:12px 0; background:#080808; border-radius:10px; padding:10px">
+<img alt="Fotografía actual" id="albumVistaReal" style="display:none;width:100%;height:220px;object-fit:contain"/>
+<p class="descripcion" id="albumEstadoReal" role="status">Esperando conexión con la TV…</p>
+<p class="descripcion" id="albumDetalleReal"></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button data-album="anterior" disabled="" type="button">Anterior</button>
+<button data-album="siguiente" disabled="" type="button">Siguiente</button>
+<button data-album="pausar" disabled="" type="button">Pausar</button>
+<button data-album="continuar" disabled="" type="button">Continuar</button>
+<button data-album="fijar" disabled="" type="button">Fijar foto</button>
+</div>
+<p class="descripcion" id="albumMensajeReal" role="status"></p>
+</div>
+<label for="albumTransicion">Transición cinematográfica</label>
+<select id="albumTransicion"><option value="fundido">Fundido suave</option><option value="zoom">Zoom cinematográfico</option><option value="desplazamiento">Desplazamiento lateral</option><option value="aleatorio">Transiciones aleatorias</option><option value="ninguno">Sin transición</option></select>
+<label for="albumFuente">Galería activa</label>
+<select id="albumFuente"><option value="galeria">Galería general</option><option value="especial">Galería especial</option><option value="recuerdos">Recuerdos visibles</option><option value="todas">Todas las galerías</option></select>
+<label for="albumOrden">Orden (todas las galerías)</label>
+<select id="albumOrden"><option value="alternado">Alternar galerías</option><option value="aleatorio">Mezclar fotografías</option></select>
+<div class="fila">
+<label for="intervalo">
+            Tiempo por fotografía
+          </label>
+<strong id="valorIntervalo">
+            8 segundos
+          </strong>
+</div>
+<input id="intervalo" max="60" min="3" step="1" type="range" value="8"/>
+<div class="fila descripcion">
+<span>3 segundos</span>
+<span>60 segundos</span>
+</div>
+<p class="descripcion">
+          Selecciona la fuente y aplica los cambios para actualizar la TV.
+        </p>
+</section><section class="tarjeta"><h2>Opciones avanzadas</h2><div class="campo"><label for="x_videos">Incluir videos (experimental)</label><input id="x_videos" type="checkbox"/></div><div class="campo"><label for="x_videoSonido">Sonido de videos</label><input id="x_videoSonido" type="checkbox"/></div><div class="campo"><label for="x_destacadas">IDs de fotos destacadas (separados por espacios)</label><input id="x_destacadas" type="text"/></div><div class="campo"><label for="x_prioridad">Prioridad destacadas</label><select id="x_prioridad"><option value="normal">normal</option><option value="alta">alta</option></select></div><button class="boton" onclick="destacarActual10()">Destacar foto actual</button></section></div><div data-panel="anuncios" hidden><h1>Anuncios</h1><section class="tarjeta">
+<h2>Anuncios en televisión</h2>
+<div class="fila">
+<span>Mostrar anuncio</span>
+<label class="interruptor">
+<input aria-label="Mostrar anuncio" checked="" id="anuncioVisible" type="checkbox"/>
+<span></span>
+</label>
+</div>
+<div class="campo">
+<label for="anuncioTitulo">
+            Título del anuncio
+          </label>
+<input id="anuncioTitulo" maxlength="150" type="text" value="El brindis"/>
+</div>
+<div class="campo">
+<label for="anuncioSubtitulo">
+            Subtítulo
+          </label>
+<input id="anuncioSubtitulo" maxlength="100" type="text" value="Próxima actividad"/>
+</div>
+<div class="separador"></div>
+<label>Anuncios rápidos</label>
+<div class="anuncios-rapidos">
+<button class="rapido" onclick="anuncioRapido('El brindis')">
+            🥂 El brindis
+          </button>
+<button class="rapido" onclick="anuncioRapido('La cena')">
+            🍽️ La cena
+          </button>
+<button class="rapido" onclick="anuncioRapido('Intercambio de regalos')">
+            🎁 Intercambio
+          </button>
+<button class="rapido" onclick="anuncioRapido('La piñata')">
+            🪅 La piñata
+          </button>
+<button class="rapido" onclick="anuncioRapido('Foto grupal')">
+            📸 Foto grupal
+          </button>
+<button class="rapido" onclick="anuncioRapido('¡A bailar!')">
+            💃 ¡A bailar!
+          </button>
+<button class="rapido" onclick="anuncioRapido('Bienvenidos a la posada', 'Posada Perrona 2026')">
+            🎄 Bienvenida
+          </button>
+<button class="rapido" onclick="anuncioRapido('Gracias por acompañarnos', '¡Felices fiestas!')">
+            ✨ Despedida
+          </button>
+</div>
+</section><section class="tarjeta"><h2>Anuncios programados</h2><label for="avTitulo10">Título</label><input id="avTitulo10" maxlength="150" type="text"/><label for="avSub10">Subtítulo</label><input id="avSub10" maxlength="100" type="text"/><label for="avFecha10">Fecha y hora (Guadalajara)</label><input id="avFecha10" type="datetime-local"/><label for="avDur10">Duración en segundos</label><input id="avDur10" max="3600" min="5" type="number" value="30"/><label for="avRep10">Repetición</label><select id="avRep10"><option value="una">Una vez</option><option value="diaria">Diaria</option><option value="semanal">Semanal</option></select><button class="boton campo" id="avAgregar10" onclick="agregarAviso10()">Agregar anuncio</button><div id="avLista10"></div><div class="separador"></div>
+</section></div><div data-panel="qr" hidden><h1>Código QR</h1><section class="tarjeta"><h2>Código QR</h2><p class="descripcion">Activa el QR directamente con el botón inferior.</p>
+<label><input id="qrVisible10" type="checkbox"/> Mostrar código QR</label><label for="qrEnlace10">Destino HTTPS</label><input id="qrEnlace10" type="text"/><label for="qrTamano10">Tamaño</label><select id="qrTamano10"><option>120</option><option selected="">160</option><option>200</option><option>240</option></select><label for="qrPos10">Posición</label><select id="qrPos10"><option value="derecha">Derecha</option><option value="izquierda">Izquierda</option></select><button type="button" class="boton" onclick="guardarQR11()">Actualizar QR en TV</button><p id="qrEstado11" role="status"></p><canvas id="qrPrev11" style="background:white;max-width:100%"></canvas><div class="separador"></div>
+</section></div><div data-panel="pantalla" hidden><h1>Pantalla</h1><section class="tarjeta">
+<h2>Control de televisión</h2>
+<div class="estado" id="mensajeEstado">
+          Cargando configuración...
+        </div>
+<div class="separador"></div>
+<div class="botones">
+<button class="boton boton-principal" disabled="" id="botonGuardar" onclick="guardarCambios()">
+
+            Aplicar cambios
+
+          </button>
+<button class="boton" disabled="" id="botonRecargar" onclick="recargarConfiguracion()">
+
+            Recargar
+
+          </button>
+</div>
+<div class="campo">
+<button class="boton boton-peligro" disabled="" id="botonRestablecer" onclick="restablecer()">
+
+            Restablecer configuración
+
+          </button>
+</div>
+</section><section class="tarjeta"><h2>Opciones avanzadas</h2><div class="campo"><label for="x_pantalla">Modo pantalla</label><select id="x_pantalla"><option value="normal">normal</option><option value="bienvenida">bienvenida</option><option value="descanso">descanso</option></select></div><div class="campo"><label for="x_mensajePantalla">Mensaje de pantalla</label><input id="x_mensajePantalla" type="text"/></div></section></div><div data-panel="apariencia" hidden><h1>Apariencia</h1><section class="tarjeta">
+<h2>Apariencia</h2>
+<div class="campo">
+<label for="tema">
+            Tema de la televisión
+          </label>
+<select id="tema">
+<option value="negro">
+              Negro elegante
+            </option>
+<option value="verde">
+              Verde navideño
+            </option>
+</select>
+</div>
+<div class="campo">
+<label for="distribucion">
+            Distribución de pantalla
+          </label>
+<select id="distribucion">
+<option value="auto">
+              Automática según plataforma
+            </option>
+<option value="60/40">
+              60% multimedia / 40% álbum
+            </option>
+<option value="50/50">
+              50% multimedia / 50% álbum
+            </option>
+<option value="40/60">
+              40% multimedia / 60% álbum
+            </option>
+</select>
+</div>
+<p class="descripcion">
+          Las distribuciones personalizadas están disponibles en la televisión.
+        </p>
+</section><section class="tarjeta"><h2>Opciones avanzadas</h2><div class="campo"><label for="x_acento">Color de acento</label><input id="x_acento" type="text"/></div><div class="campo"><label for="x_fondo">Fondo (URL HTTPS)</label><input id="x_fondo" type="text"/></div><div class="campo"><label for="x_fuenteTV">Tipografía</label><select id="x_fuenteTV"><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option></select></div><div class="campo"><label for="x_tituloTV">Título de pantalla</label><input id="x_tituloTV" type="text"/></div><div class="campo"><label for="x_logoTV">Logo (URL HTTPS)</label><input id="x_logoTV" type="text"/></div><div class="campo"><label for="x_relojTV">Mostrar reloj</label><input id="x_relojTV" type="checkbox"/></div><div class="campo"><label for="x_bordesTV">Mostrar bordes</label><input id="x_bordesTV" type="checkbox"/></div></section></div><div data-panel="efectos" hidden><h1>Efectos</h1><section class="tarjeta"><h2>Opciones avanzadas</h2><div class="campo"><label for="x_efectoTV">Efecto navideño</label><select id="x_efectoTV"><option value="ninguno">ninguno</option><option value="nieve">nieve</option><option value="luces">luces</option><option value="particulas">particulas</option></select></div><div class="campo"><label for="x_intensidad">Intensidad</label><select id="x_intensidad"><option value="baja">baja</option><option value="media">media</option><option value="alta">alta</option></select></div></section></div><div data-panel="perfiles" hidden><h1>Perfiles</h1><section class="tarjeta"><h2 class="campo">Perfiles</h2><input id="perfilNombre10" placeholder="Nombre del perfil" type="text"/><select id="perfilLista10"></select><div class="botones"><button class="boton" onclick="perfil10('guardar')">Guardar configuración aplicada</button><button class="boton" onclick="perfil10('cargar')">Activar perfil</button><button class="boton" onclick="perfil10('borrar')">Eliminar perfil</button></div></section></div><div data-panel="diagnostico" hidden><h1>Diagnóstico</h1><section class="tarjeta">
+<h2>Estado del sistema</h2>
+<div class="dato">
+<span>Configuración guardada</span>
+<strong id="datoModo">---</strong>
+</div>
+<div class="dato">
+<span>Estado del anuncio</span>
+<strong id="datoAnuncio">---</strong>
+</div>
+<div class="dato">
+<span>Tema guardado</span>
+<strong id="datoTema">---</strong>
+</div>
+<div class="dato">
+<span>Última actualización</span>
+<strong id="datoActualizacion">---</strong>
+</div>
+<div class="dato">
+<span>Consulta de configuración TV</span>
+<strong>Cada 10 segundos</strong>
+</div>
+<div class="dato">
+<span>Versión del administrador</span>
+<strong>V1.0 · Comunicación</strong>
+</div>
+</section><section class="tarjeta">
+<h2>Información</h2>
+<p class="descripcion">
+          Mantén abierta la televisión en una
+          ventana independiente y utiliza este
+          administrador desde tu laptop.
+        </p>
+<p class="descripcion">
+          Los cambios compatibles con la versión
+          actual de la TV se aplicarán en su
+          siguiente consulta de configuración.
+        </p>
+<p class="descripcion">
+          El acceso a esta aplicación debe
+          permanecer configurado como Solo yo.
+        </p>
+</section><section class="tarjeta"><h2>Opciones avanzadas</h2><div class="campo"><label for="x_rendimiento">Rendimiento</label><select id="x_rendimiento"><option value="normal">normal</option><option value="ligero">ligero</option></select></div></section><section class="tarjeta"><h2>Señal de TV</h2><p class="estado" id="diag10">Esperando TV</p></section></div><div data-panel="escenas" hidden><h1>Escenas cinematográficas</h1><section class="tarjeta"><h2>Vista previa</h2><div id="escPreview12" style="aspect-ratio:16/9;background:radial-gradient(ellipse at top,#315b43,#071711);border:1px solid #bfa66b;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center;color:#f8dfaa;overflow:hidden"><small>POSADA PERRONA 2026</small><h2 id="escPT12" style="font-family:Georgia;font-size:clamp(20px,3vw,42px);margin:12px 0"></h2><p id="escPS12"></p><div id="escPQ12" style="display:flex;align-items:center;gap:12px;margin-top:12px"><canvas id="escCanvas12" style="width:90px;height:90px;background:white;image-rendering:pixelated"></canvas><strong id="escPText12"></strong></div></div><p>Vista previa proporcional 16:9; el tamaño real depende de la resolución de la TV.</p></section><section class="tarjeta"><h2>Configurar escena</h2><div class="campo"><label>Plantilla</label><select id="escTipo12"><option value="bienvenida">Bienvenida</option><option value="brindis">Brindis</option><option value="intercambio">Intercambio</option><option value="cena">Cena</option><option value="fiesta">Fiesta</option><option value="descanso">Descanso</option><option value="despedida">Despedida</option><option value="personalizada">Personalizada</option></select></div><div class="campo"><label>Título</label><input id="escTitulo12" maxlength="150"></div><div class="campo"><label>Subtítulo</label><input id="escSub12" maxlength="250"></div><div class="campo"><label>Duración (segundos; 0 = manual)</label><input id="escDur12" type="number" min="0" max="86400" value="0"></div><div class="campo"><label>Inicio programado (hora local)</label><input id="escInicio12" type="datetime-local"></div><label><input id="escCuenta12" type="checkbox"> Mostrar cuenta regresiva de duración</label></section><section class="tarjeta"><h2>Apariencia de la escena</h2><div class="campo"><label for="escFondo12">Imagen de fondo (URL HTTPS, opcional)</label><input id="escFondo12" type="url" maxlength="1000" placeholder="https://…"></div><div class="campo"><label for="escCT12">Color del título</label><input id="escCT12" type="color" value="#ffe6af"></div><div class="campo"><label for="escCS12">Color del subtítulo</label><input id="escCS12" type="color" value="#fff4df"></div><div class="campo"><label for="escSize12">Tamaño del título</label><input id="escSize12" type="range" min="3" max="8" step="0.2" value="5.4"></div><div class="campo"><label for="escAlign12">Alineación</label><select id="escAlign12"><option value="center">Centro</option><option value="left">Izquierda</option><option value="right">Derecha</option></select></div><div class="campo"><label for="escDark12">Oscurecimiento de imagen (%)</label><input id="escDark12" type="range" min="0" max="90" value="45"></div><label><input id="escDecor12" type="checkbox" checked> Mostrar adornos navideños</label></section><section class="tarjeta"><h2>Invitación al álbum</h2><label><input id="escQR12" type="checkbox" checked> Mostrar QR durante la escena</label><div class="campo"><label>Mensaje</label><input id="escTexto12" maxlength="150" value="¡Únete a nuestro álbum y sube tus fotos!"></div><div class="campo"><label>Tamaño QR</label><select id="escTam12"><option >120</option><option >160</option><option >200</option><option selected>240</option><option >280</option><option >320</option></select></div><div class="campo"><label>Posición</label><select id="escPos12"><option value="derecha">Derecha</option><option value="izquierda">Izquierda</option></select></div><p>Utiliza el enlace guardado en Código QR.</p></section><section class="tarjeta"><h2>Control de escena</h2><div class="botones"><button class="boton" onclick="enviarEsc12(false)">Mostrar ahora</button><button class="boton" onclick="enviarEsc12(true)">Programar</button><button type="button" class="boton" onclick="resetEsc13()">Restablecer plantilla</button><button class="boton boton-peligro" onclick="cerrarEsc12()">Finalizar / cancelar</button></div><p id="escEstado12" role="status">Sin orden enviada.</p></section></div><div data-panel="emergencia" hidden><h1>Emergencia</h1><section class="tarjeta"><h2>Modo emergencia</h2><label for="emTitulo10">Título</label><input id="emTitulo10" maxlength="150" type="text"/><label for="emMensaje10">Mensaje</label><input id="emMensaje10" maxlength="500" type="text"/><div class="botones campo"><button class="boton boton-peligro" onclick="emergencia10(true)">Activar inmediatamente</button><button class="boton" onclick="emergencia10(false)">Desactivar</button></div><p class="estado" id="comEstado10">Cargando comunicación…</p></section></div></div></main>
+
+  <footer class="pie">
+    POSADA PERRONA · CENTRO DE ADMINISTRACIÓN · 2026
+  </footer>
+
+
+  <aside class="barra-guardar" aria-label="Guardar configuración">
+    <div class="barra-guardar-interior">
+      <div id="estadoFlotante" class="estado" role="status" aria-live="polite">Cargando configuración...</div>
+      <button type="button" id="botonGuardarFlotante" class="boton boton-principal" onclick="guardarCambios()" disabled>✓ Aplicar cambios</button>
+    </div>
+  </aside>
+
+  <script>
+// Adaptador GitHub / Cloudflare para las llamadas originales.
+const posadaAPI = (() => {
+  const url = 'https://posada-perrona-tv-api.mateo10loza.workers.dev';
+  const key = 'posada_tv_session_v2';
+  let token = sessionStorage.getItem(key);
+  let vencida = false;
+  function salir() {
+    if (vencida) return;
+    vencida = true;
+    sessionStorage.removeItem(key);
+    location.replace('./index.html');
+  }
+  if (!token) salir();
+  async function solicitar(ruta, opciones = {}) {
+    if (vencida || !token) throw new Error('Sesión no disponible');
+    const c = new AbortController();
+    const timer = setTimeout(() => c.abort(), 35000);
+    try {
+      const r = await fetch(url + ruta, {...opciones, headers: {'Content-Type':'application/json', Authorization:'Bearer '+token}, cache:'no-store', credentials:'omit', redirect:'error', signal:c.signal});
+      if (r.status === 401) { salir(); throw new Error('Sesión expirada'); }
+      const d = await r.json();
+      if (!r.ok || d.ok !== true) throw new Error(d.error || 'Error HTTP '+r.status);
+      return d;
+    } finally { clearTimeout(timer); }
+  }
+  const lista = new Set(['obtenerConfiguracion','guardarConfiguracionTV','restablecerConfiguracionTV','obtenerSpotifyTV','obtenerEstadoControlSpotify','controlarSpotify','controlarYoutube','obtenerEstadoYoutube131','obtenerEstadoAlbumTV','controlarAlbumTV','obtenerComunicacionTV','guardarComunicacionTV','listarPerfilesV10','guardarPerfilV10','cargarPerfilV10','borrarPerfilV10','guardarEscenaV12']);
+  const listo = token ? solicitar('/sesion').then(d => { if (d.rol !== 'admin' || d.autenticado !== true) { salir(); throw new Error('Acceso no autorizado'); } return true; }).catch(e => { if (!vencida) { alert('No se pudo verificar la sesión: '+e.message); location.replace('./index.html'); } return false; }) : Promise.resolve(false);
+  function cadena(exito, fallo) {
+    return new Proxy({}, {get(_, nombre) {
+      if (nombre === 'withSuccessHandler') return fn => cadena(fn, fallo);
+      if (nombre === 'withFailureHandler') return fn => cadena(exito, fn);
+      if (!lista.has(nombre)) return undefined;
+      return (...args) => {
+        listo.then(async autorizado => {
+          if (!autorizado) throw new Error('Acceso no autorizado');
+          const d = await solicitar('/api', {method:'POST', body:JSON.stringify({accion:nombre,args})});
+          if (d.accion !== nombre || !Object.prototype.hasOwnProperty.call(d,'resultado')) throw new Error('Respuesta incompleta');
+          return d.resultado;
+        }).then(d => { if (exito) exito(d); }).catch(e => { if (fallo) fallo(e); else console.error('Error de operación:', nombre, e.message); });
+      };
+    }});
+  }
+  return {get run() { return cadena(); }};
+})();
+</script>
+
+<script>
+
+    /* ========================================
+       VARIABLES GENERALES
+    ======================================== */
+
+    let modoSeleccionado = "spotify";
+    let configuracionGuardada = {};
+    let cambiosPendientes = false;
+    let ocupado = false;
+    let inicializado = false;
+
+    const nombresModos = {
+      spotify: "Spotify",
+      youtube: "YouTube",
+      album: "Solo álbum"
+    };
+
+
+    /* ========================================
+       FUNCIONES AUXILIARES
+    ======================================== */
+
+    function elemento(id) {
+      return document.getElementById(id);
+    }
+
+    function texto(id, valor) {
+      elemento(id).textContent = valor;
+    }
+
+    function valor(id) {
+      return elemento(id).value;
+    }
+
+    function mostrarEstado(mensaje, tipo) {
+
+      const estado = elemento("mensajeEstado");
+
+      estado.textContent = mensaje;
+
+      estado.className =
+        "estado" + (tipo ? " " + tipo : "");
+      const flotante = elemento("estadoFlotante");
+      flotante.textContent = mensaje;
+      flotante.className = estado.className;
+
+    }
+
+    function conexionActiva(activa) {
+
+      elemento("puntoConexion")
+        .classList.toggle("activo", activa);
+
+      texto(
+        "estadoConexion",
+        activa ? "Servidor conectado"
+               : "Sin conexión"
+      );
+
+    }
+
+    function bloquearControles(bloquear) {
+
+      ocupado = bloquear;
+
+      document.querySelectorAll(
+        "main input, main select, main button"
+      ).forEach(function(control) {
+
+        control.disabled = bloquear;
+
+      });
+
+      elemento("botonGuardar").disabled =
+        bloquear || !inicializado;
+
+      elemento("botonGuardarFlotante").disabled =
+        bloquear || !inicializado;
+
+      elemento("botonRestablecer").disabled =
+        bloquear || !inicializado;
+
+      elemento("botonRecargar").disabled =
+        bloquear;
+      habilitarRemotos();
+
+    }
+
+
+    /* ========================================
+       RELOJ
+    ======================================== */
+
+    function actualizarReloj() {
+
+      texto(
+        "previaHora",
+        new Date().toLocaleTimeString(
+          "es-MX",
+          {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+          }
+        ).toUpperCase()
+      );
+
+    }
+
+
+    /* ========================================
+       CARGAR CONFIGURACIÓN
+    ======================================== */
+
+    function cargarConfiguracion() {
+
+      if (ocupado) return;
+
+      bloquearControles(true);
+
+      mostrarEstado(
+        "Cargando configuración...",
+        ""
+      );
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(config) {
+
+          inicializado = true;
+
+          aplicarConfiguracion(config);
+
+          bloquearControles(false);
+
+          conexionActiva(true);
+
+          mostrarEstado(
+            "Configuración cargada correctamente.",
+            "exito"
+          );
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          bloquearControles(false);
+
+          conexionActiva(false);
+
+          mostrarEstado(
+            "Error de conexión: " + error.message,
+            "error"
+          );
+
+        })
+
+        .obtenerConfiguracion();
+
+    }
+
+
+    function aplicarConfiguracion(config) {
+
+      elemento("x_videos").checked=config.videos??false;
+      elemento("x_videoSonido").checked=config.videoSonido??false;
+      elemento("x_destacadas").value=config.destacadas??"";
+      elemento("x_prioridad").value=config.prioridad??"normal";
+      elemento("x_pantalla").value=config.pantalla??"normal";
+      elemento("x_mensajePantalla").value=config.mensajePantalla??"¡Bienvenidos a la Posada Perrona!";
+      elemento("x_acento").value=config.acento??"#dfc28a";
+      elemento("x_fondo").value=config.fondo??"";
+      elemento("x_fuenteTV").value=config.fuenteTV??"Georgia";
+      elemento("x_tituloTV").value=config.tituloTV??"";
+      elemento("x_logoTV").value=config.logoTV??"";
+      elemento("x_relojTV").checked=config.relojTV??true;
+      elemento("x_bordesTV").checked=config.bordesTV??true;
+      elemento("x_efectoTV").value=config.efectoTV??"ninguno";
+      elemento("x_intensidad").value=config.intensidad??"media";
+      elemento("x_rendimiento").value=config.rendimiento??"normal";
+      configuracionGuardada = config || {};
+      elemento("ytVolumen").value=config.youtubeVolumen??100;
+      texto("ytVolumenTexto",config.youtubeVolumen==null?"Sin configurar":config.youtubeVolumen+"%");
+
+      modoSeleccionado =
+        config.modoMultimedia || "spotify";
+
+      if (!nombresModos[modoSeleccionado]) {
+        modoSeleccionado = "spotify";
+      }
+
+      elemento("tema").value =
+        config.tema || "negro";
+
+      elemento("distribucion").value =
+        config.distribucion || "auto";
+
+      elemento("anuncioVisible").checked =
+        config.anuncioVisible !== false;
+
+      elemento("anuncioTitulo").value =
+        config.anuncioTitulo ?? "El brindis";
+
+      elemento("anuncioSubtitulo").value =
+        config.anuncioSubtitulo ??
+        "Próxima actividad";
+
+      elemento("youtube").value =
+        config.youtubeId || "";
+
+      elemento("albumTransicion").value = config.albumTransicion || "fundido";
+      elemento("albumFuente").value = config.albumFuente || "galeria";
+      elemento("albumOrden").value = config.albumOrden || "alternado";
+      elemento("intervalo").value =
+        Math.round(
+          (config.intervaloFotos || 8000) / 1000
+        );
+
+      cambiosPendientes = false;
+
+      actualizarSelector();
+
+      actualizarVistaPrevia();
+
+      actualizarDatosSistema();
+
+    }
+
+
+    /* ========================================
+       SELECTOR MULTIMEDIA
+    ======================================== */
+
+    function seleccionarModo(modo) {
+
+      if (ocupado || !nombresModos[modo]) {
+        return;
+      }
+
+      modoSeleccionado = modo;
+
+      actualizarSelector();
+
+      registrarCambio();
+
+    }
+
+
+    function actualizarSelector() {
+
+      document.querySelectorAll(".modo")
+        .forEach(function(boton) {
+
+          const seleccionado =
+            boton.dataset.modo === modoSeleccionado;
+
+          boton.classList.toggle(
+            "seleccionado",
+            seleccionado
+          );
+
+          boton.setAttribute(
+            "aria-pressed",
+            String(seleccionado)
+          );
+
+        });
+
+      elemento("opcionesSpotify")
+        .classList.toggle(
+          "oculto",
+          modoSeleccionado !== "spotify"
+        );
+
+      elemento("opcionesYoutube")
+        .classList.toggle(
+          "oculto",
+          modoSeleccionado !== "youtube"
+        );
+
+      elemento("opcionesAlbum")
+        .classList.toggle(
+          "oculto",
+          modoSeleccionado !== "album"
+        );
+
+    }
+
+
+    /* ========================================
+       ANUNCIOS RÁPIDOS
+    ======================================== */
+
+    function anuncioRapido(titulo, subtitulo) {
+
+      elemento("anuncioTitulo").value = titulo;
+
+      elemento("anuncioSubtitulo").value =
+        subtitulo || "Próxima actividad";
+
+      elemento("anuncioVisible").checked = true;
+
+      registrarCambio();
+
+    }
+
+
+    function obtenerIconoAnuncio(titulo) {
+
+      const t = titulo.toLowerCase();
+
+      if (t.includes("brindis")) return "🥂";
+      if (t.includes("cena")) return "🍽️";
+      if (t.includes("regalo")) return "🎁";
+      if (t.includes("intercambio")) return "🎁";
+      if (t.includes("piñata")) return "🪅";
+      if (t.includes("foto")) return "📸";
+      if (t.includes("bailar")) return "💃";
+      if (t.includes("bienvenidos")) return "🎄";
+      if (t.includes("gracias")) return "✨";
+
+      return "📢";
+
+    }
+
+
+    /* ========================================
+       VISTA PREVIA
+    ======================================== */
+
+    function actualizarVistaPrevia() {
+
+      const tema = valor("tema");
+
+      const distribucion = valor("distribucion");
+
+      const segundos = Number(valor("intervalo"));
+
+      const titulo = valor("anuncioTitulo");
+
+      const subtitulo = valor("anuncioSubtitulo");
+
+      elemento("vistaPrevia")
+        .classList.toggle(
+          "verde",
+          tema === "verde"
+        );
+
+      texto(
+        "previaTituloMultimedia",
+        nombresModos[modoSeleccionado]
+      );
+
+      texto(
+        "previaIconoMultimedia",
+        modoSeleccionado === "spotify"
+          ? "🎵" : "▶️"
+      );
+
+      texto(
+        "previaTextoMultimedia",
+        modoSeleccionado === "spotify"
+          ? "Canción actual y fila"
+          : "Reproductor de video"
+      );
+
+      elemento("previaMultimedia")
+        .classList.toggle(
+          "oculto",
+          modoSeleccionado === "album"
+        );
+
+      let columnas = "2fr 3fr";
+
+      if (modoSeleccionado === "album") {
+
+        columnas = "1fr";
+
+      } else if (distribucion === "60/40") {
+
+        columnas = "3fr 2fr";
+
+      } else if (distribucion === "50/50") {
+
+        columnas = "1fr 1fr";
+
+      } else if (distribucion === "40/60") {
+
+        columnas = "2fr 3fr";
+
+      } else {
+
+        columnas = modoSeleccionado === "youtube"
+          ? "3fr 2fr"
+          : "2fr 3fr";
+
+      }
+
+      elemento("previaContenido")
+        .style.gridTemplateColumns = columnas;
+
+      elemento("previaAnuncio")
+        .classList.toggle(
+          "oculto",
+          !elemento("anuncioVisible").checked
+        );
+
+      texto("previaTitulo", titulo);
+
+      texto("previaSubtitulo", subtitulo);
+
+      texto(
+        "previaIcono",
+        obtenerIconoAnuncio(titulo)
+      );
+
+      texto(
+        "valorIntervalo",
+        segundos + " segundos"
+      );
+
+      texto(
+        "previaIntervalo",
+        segundos + " segundos por foto"
+      );
+
+    }
+
+
+    /* ========================================
+       DETECTAR CAMBIOS
+    ======================================== */
+
+    function registrarCambio() {
+
+      cambiosPendientes = true;
+
+      actualizarVistaPrevia();
+
+      mostrarEstado(
+        "Tienes cambios pendientes de aplicar.",
+        "pendiente"
+      );
+
+    }
+
+
+    /* ========================================
+       PROCESAR ENLACES DE YOUTUBE
+    ======================================== */
+
+    function extraerIdYoutube(entrada) {
+
+      entrada = entrada.trim();
+
+      if (!entrada) return "";
+
+      const patron = /^[a-zA-Z0-9_-]{11}$/;
+
+      if (patron.test(entrada)) {
+        return entrada;
+      }
+
+      try {
+
+        const url = new URL(entrada);
+
+        const host = url.hostname
+          .toLowerCase()
+          .replace(/^www\./, "");
+
+        let id = "";
+
+        if (host === "youtu.be") {
+
+          id = url.pathname.split("/")[1];
+
+        } else if (
+          host === "youtube.com" ||
+          host === "m.youtube.com" ||
+          host === "music.youtube.com"
+        ) {
+
+          id = url.searchParams.get("v") || "";
+
+          if (!id) {
+
+            const partes =
+              url.pathname.split("/");
+
+            if (
+              ["shorts", "embed", "live"]
+                .includes(partes[1])
+            ) {
+              id = partes[2] || "";
+            }
+
+          }
+
+        }
+
+        if (patron.test(id)) return id;
+
+      } catch (error) {
+
+        // El enlace no tiene un formato válido.
+
+      }
+
+      throw new Error(
+        "Introduce un enlace o ID de YouTube válido."
+      );
+
+    }
+
+
+    /* ========================================
+       GUARDAR CONFIGURACIÓN
+    ======================================== */
+
+    function guardarCambios() {
+
+      if (ocupado || !inicializado) return;
+
+      let youtubeId = "";
+
+      try {
+
+        youtubeId = extraerIdYoutube(
+          valor("youtube")
+        );
+
+        if (
+          modoSeleccionado === "youtube" &&
+          !youtubeId
+        ) {
+
+          throw new Error(
+            "Introduce un video de YouTube."
+          );
+
+        }
+
+      } catch (error) {
+
+        mostrarEstado(error.message, "error");
+
+        return;
+
+      }
+
+      const cambios = {
+        rendimiento:elemento("x_rendimiento").value,
+        intensidad:elemento("x_intensidad").value,
+        efectoTV:elemento("x_efectoTV").value,
+        bordesTV:elemento("x_bordesTV").checked,
+        relojTV:elemento("x_relojTV").checked,
+        logoTV:elemento("x_logoTV").value,
+        tituloTV:elemento("x_tituloTV").value,
+        fuenteTV:elemento("x_fuenteTV").value,
+        fondo:elemento("x_fondo").value,
+        acento:elemento("x_acento").value,
+        mensajePantalla:elemento("x_mensajePantalla").value,
+        pantalla:elemento("x_pantalla").value,
+        prioridad:elemento("x_prioridad").value,
+        destacadas:elemento("x_destacadas").value,
+        videoSonido:elemento("x_videoSonido").checked,
+        videos:elemento("x_videos").checked,
+
+        modoMultimedia: modoSeleccionado,
+
+        tema: valor("tema"),
+
+        distribucion: valor("distribucion"),
+
+        anuncioVisible:
+          elemento("anuncioVisible").checked,
+
+        anuncioTitulo:
+          valor("anuncioTitulo").trim(),
+
+        anuncioSubtitulo:
+          valor("anuncioSubtitulo").trim(),
+
+        youtubeId: youtubeId,
+
+        albumTransicion: valor("albumTransicion"),
+        albumFuente: valor("albumFuente"),
+        albumOrden: valor("albumOrden"),
+        intervaloFotos:
+          Number(valor("intervalo")) * 1000
+
+      };
+
+      bloquearControles(true);
+
+      mostrarEstado(
+        "Guardando configuración...",
+        ""
+      );
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(config) {
+
+          aplicarConfiguracion(config);
+
+          bloquearControles(false);
+
+          conexionActiva(true);
+
+          guardarCom10();
+           mostrarEstado(
+            "Cambios guardados correctamente. " +
+            "La TV consultará la configuración " +
+            "en los próximos segundos.",
+            "exito"
+          );
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          bloquearControles(false);
+
+          mostrarEstado(
+            "No se pudieron guardar los cambios: " +
+            error.message,
+            "error"
+          );
+
+        })
+
+        .guardarConfiguracionTV(cambios);
+
+    }
+
+
+    /* ========================================
+       RECARGAR CONFIGURACIÓN
+    ======================================== */
+
+    function recargarConfiguracion() {
+
+      if (ocupado) return;
+
+      if (cambiosPendientes) {
+
+        const confirmar = window.confirm(
+          "Hay cambios sin guardar. " +
+          "¿Deseas descartarlos?"
+        );
+
+        if (!confirmar) return;
+
+      }
+
+      cargarConfiguracion();
+      cargarCom10();
+
+    }
+
+
+    /* ========================================
+       RESTABLECER CONFIGURACIÓN
+    ======================================== */
+
+    function restablecer() {
+
+      if (ocupado || !inicializado) return;
+
+      const confirmar = window.confirm(
+        "¿Restablecer la configuración original " +
+        "de Posada Perrona TV?"
+      );
+
+      if (!confirmar) return;
+
+      bloquearControles(true);
+
+      mostrarEstado(
+        "Restableciendo configuración...",
+        ""
+      );
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(config) {
+
+          aplicarConfiguracion(config);
+
+          bloquearControles(false);
+
+          mostrarEstado(
+            "Configuración original restablecida.",
+            "exito"
+          );
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          bloquearControles(false);
+
+          mostrarEstado(
+            "Error: " + error.message,
+            "error"
+          );
+
+        })
+
+        .restablecerConfiguracionTV();
+
+    }
+
+
+    /* ========================================
+       COMPROBAR SPOTIFY
+    ======================================== */
+
+    function comprobarSpotify() {
+
+      if (ocupado) return;
+
+      bloquearControles(true);
+
+      texto(
+        "estadoSpotify",
+        "Consultando Spotify..."
+      );
+
+      posadaAPI.run
+
+        .withSuccessHandler(function(datos) {
+
+          bloquearControles(false);
+
+          if (!datos || !datos.conectado) {
+
+            texto(
+              "estadoSpotify",
+              "Spotify no disponible: " +
+              (datos?.error || "Error desconocido")
+            );
+
+            return;
+
+          }
+
+          if (!datos.cancion) {
+
+            texto(
+              "estadoSpotify",
+              "Spotify conectado. " +
+              "No hay una canción activa."
+            );
+
+            return;
+
+          }
+
+          texto(
+            "estadoSpotify",
+            "Spotify conectado · " +
+            datos.cancion.nombre +
+            " — " +
+            datos.cancion.artista +
+            (datos.filaDisponible
+              ? " · Fila disponible"
+              : " · Fila no disponible")
+          );
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          bloquearControles(false);
+
+          texto(
+            "estadoSpotify",
+            "Error: " + error.message
+          );
+
+        })
+
+        .obtenerSpotifyTV();
+
+    }
+
+
+    /* ========================================
+       DATOS DEL SISTEMA
+    ======================================== */
+
+    function actualizarDatosSistema() {
+
+      const config = configuracionGuardada;
+
+      texto(
+        "datoModo",
+        nombresModos[
+          config.modoMultimedia || "spotify"
+        ] || "Spotify"
+      );
+
+      texto(
+        "datoAnuncio",
+        config.anuncioVisible === false
+          ? "Oculto" : "Visible"
+      );
+
+      texto(
+        "datoTema",
+        config.tema === "verde"
+          ? "Verde navideño"
+          : "Negro elegante"
+      );
+
+      texto(
+        "datoActualizacion",
+        config.actualizado
+          ? new Date(config.actualizado)
+              .toLocaleString("es-MX")
+          : "Configuración original"
+      );
+
+    }
+
+
+    /* ========================================
+       INICIAR ADMINISTRADOR
+    ======================================== */
+
+    function iniciarAdmin() {
+
+      const campos = [
+
+        "tema",
+        "distribucion",
+        "anuncioVisible",
+        "anuncioTitulo",
+        "anuncioSubtitulo",
+        "youtube",
+        "intervalo", "albumFuente", "albumOrden", "albumTransicion"
+
+      ];
+
+      campos.forEach(function(id) {
+
+        elemento(id).addEventListener(
+          "input",
+          registrarCambio
+        );
+
+      });
+
+      actualizarReloj();
+
+      setInterval(actualizarReloj, 1000);
+
+      actualizarVistaPrevia();
+
+      cargarConfiguracion();
+
+    }
+
+
+    let ajustandoVolumen13=false;
+    let estadoControl=null, consultaControl=false, ordenControl=false, ordenYT=false, ultimoVolumen=75, recibidoControl=0, esperaYT=0;
+    function tiempoControl(ms){const n=Math.floor(Math.max(0,ms||0)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+    function habilitarRemotos(){
+      const d=estadoControl?.dispositivo, listo=!!d?.id&&!d.restringido;
+      document.querySelectorAll('[data-sp]').forEach(b=>b.disabled=ocupado||ordenControl||consultaControl||!listo);
+      const vol=listo&&d.admiteVolumen===true;
+      elemento('controlVolumen').disabled=elemento('controlMute').disabled=ocupado||ordenControl||consultaControl||!vol;
+      elemento('controlDispositivo').disabled=ocupado||ordenControl||consultaControl||!estadoControl?.dispositivos?.length;
+      elemento('controlTransferir').disabled=elemento('controlDispositivo').disabled||!valor('controlDispositivo')||valor('controlDispositivo')===d?.id;
+      document.querySelectorAll('[data-yt]').forEach(b=>b.disabled=ocupado||ordenYT||Date.now()<esperaYT||configuracionGuardada.modoMultimedia!=='youtube'||modoSeleccionado!=='youtube'||cambiosPendientes);
+    }
+    function progresoControl(){const c=estadoControl?.cancion;const dur=c?.duracion||0;const pos=Math.min(dur,(estadoControl?.progreso||0)+(estadoControl?.reproduciendo?Date.now()-recibidoControl:0));texto('controlTiempo',tiempoControl(pos));texto('controlDuracion',tiempoControl(dur));elemento('controlProgreso').style.width=(dur?100*pos/dur:0)+'%';}
+    function pintarControl(d){
+      estadoControl=d;recibidoControl=Date.now();const c=d.cancion, dev=d.dispositivo;
+      texto('controlCancion',c?.nombre||'Sin canción activa');texto('controlArtista',c?.artista||'');
+      const img=elemento('controlPortada');img.classList.toggle('oculto',!c?.portada);if(c?.portada)img.src=c.portada;else img.removeAttribute('src');
+      texto('controlPlay',d.reproduciendo?'Ⅱ Pausar':'▶ Reproducir');texto('controlAleatorio','Aleatorio: '+(d.aleatorio?'Sí':'No'));texto('controlRepeticion','Repetir: '+({off:'No',track:'Canción',context:'Lista'}[d.repeticion]||'No'));
+      elemento('controlAleatorio').classList.toggle('activo',!!d.aleatorio);elemento('controlRepeticion').classList.toggle('activo',d.repeticion!=='off');
+      const sel=elemento('controlDispositivo'), anterior=sel.value;sel.replaceChildren();
+      for(const dispositivo of d.dispositivos||[]){if(!dispositivo.id||dispositivo.restringido)continue;const o=new Option(dispositivo.nombre+(dispositivo.activo?' · Activo':''),dispositivo.id);sel.add(o);}
+      if([...sel.options].some(o=>o.value===anterior))sel.value=anterior;else if(dev?.id)sel.value=dev.id;
+      if(!sel.value&&sel.options.length)sel.selectedIndex=0;
+      if(!ajustandoVolumen13){elemento('controlVolumen').value=dev?.volumen??100;texto('controlVolumenTexto',dev?.volumen==null?'—':dev.volumen+'%');}
+      if(dev?.volumen>0)ultimoVolumen=dev.volumen;
+      texto('controlMute',dev?.volumen===0?'Activar sonido':'Silenciar');texto('controlNota',!dev?'Abre Spotify en un dispositivo.':dev.nombre+(dev.admiteVolumen?' · Volumen compatible':' · Volumen remoto no compatible'));
+      progresoControl();habilitarRemotos();
+    }
+    function consultarControlSpotify(){
+      if(ocupado||ordenControl||consultaControl||modoSeleccionado!=='spotify'||ajustandoVolumen13)return;
+      consultaControl=true;habilitarRemotos();
+      posadaAPI.run.withSuccessHandler(d=>{consultaControl=false;pintarControl(d);texto('controlMensaje','Estado actualizado · '+new Date().toLocaleTimeString('es-MX'));texto('estadoSpotify',d.cancion?'Spotify · '+d.cancion.nombre+' — '+d.cancion.artista:'Spotify · Sin canción activa');}).withFailureHandler(e=>{consultaControl=false;estadoControl=null;habilitarRemotos();texto('controlMensaje','Error: '+e.message);}).obtenerEstadoControlSpotify();
+    }
+    function ordenSpotify(a,v){
+      if(ocupado||ordenControl||consultaControl||!estadoControl)return;
+      ordenControl=true;habilitarRemotos();texto('controlMensaje','Enviando orden…');
+      posadaAPI.run.withSuccessHandler(()=>{texto('controlMensaje','Orden aceptada por Spotify.');setTimeout(()=>{ordenControl=false;consultarControlSpotify();habilitarRemotos();},900);}).withFailureHandler(e=>{ordenControl=false;habilitarRemotos();texto('controlMensaje','Error: '+e.message);}).controlarSpotify(a,v===undefined?null:v);
+    }
+    function alternarSilencioSpotify(){ordenSpotify('volumen',estadoControl?.dispositivo?.volumen===0?ultimoVolumen:0);}
+    function ordenYoutube(a,v){
+      if(ocupado||ordenYT||Date.now()<esperaYT||cambiosPendientes||configuracionGuardada.modoMultimedia!=='youtube')return;
+      ordenYT=true;habilitarRemotos();texto('ytMensaje','Enviando orden…');
+      posadaAPI.run.withSuccessHandler(()=>{ordenYT=false;esperaYT=Date.now()+11000;habilitarRemotos();texto('ytMensaje','Orden guardada. Espera a que la TV la consulte; reproducción no confirmada.');}).withFailureHandler(e=>{ordenYT=false;habilitarRemotos();texto('ytMensaje','Error: '+e.message);}).controlarYoutube(a,v===undefined?null:v);
+    }
+
+
+    let albumEstadoReal = null, albumConsultando = false, albumEnviando = false, albumPendiente = null;
+    function habilitarAlbumReal() {
+      const activo = !!albumEstadoReal?.enLinea && !ocupado && !albumEnviando && !albumPendiente;
+      document.querySelectorAll('[data-album]').forEach(b => { b.disabled = !activo || (!albumEstadoReal?.id && ['pausar','fijar'].includes(b.dataset.album)); });
+    }
+    function consultarAlbumReal() {
+      if (albumConsultando || albumEnviando) return;
+      albumConsultando = true;
+      posadaAPI.run.withSuccessHandler(d => {
+        albumConsultando = false; albumEstadoReal = d || {};
+        const img = elemento('albumVistaReal');
+        const url = albumEstadoReal.enLinea ? albumEstadoReal.url : '';
+        if (url) { if (img.getAttribute('src') !== url) { img.style.display='none'; img.src=url; } }
+        else { img.style.display='none'; img.removeAttribute('src'); }
+        texto('albumEstadoReal', albumEstadoReal.enLinea ? ({automatico:'Reproducción automática',pausado:'Reproducción pausada',fijo:'Fotografía fija'}[albumEstadoReal.modo] || 'TV conectada') : 'TV sin conexión');
+        texto('albumDetalleReal', albumEstadoReal.enLinea ? (albumEstadoReal.etiqueta || 'Sin fotografía')+' · '+(albumEstadoReal.total || 0)+' fotos disponibles' : '');
+        if (albumPendiente && albumEstadoReal.ultimoComando === albumPendiente.id) { albumPendiente=null; texto('albumMensajeReal','Orden confirmada por la TV.'); }
+        else if (albumPendiente && Date.now()-albumPendiente.fecha > 30000) { albumPendiente=null; texto('albumMensajeReal','La TV no confirmó la orden.'); }
+        habilitarAlbumReal();
+      }).withFailureHandler(e => { albumConsultando=false; albumEstadoReal=null; texto('albumEstadoReal','Error de conexión: '+e.message); elemento('albumVistaReal').style.display='none'; if(albumPendiente && Date.now()-albumPendiente.fecha>30000)albumPendiente=null; habilitarAlbumReal(); }).obtenerEstadoAlbumTV();
+    }
+    function enviarAlbumReal(accion) {
+      if (!albumEstadoReal?.enLinea || albumEnviando || albumPendiente || ocupado) return;
+      albumEnviando=true; habilitarAlbumReal(); texto('albumMensajeReal','Enviando orden…');
+      posadaAPI.run.withSuccessHandler(c => { albumEnviando=false; albumPendiente={id:c.id,fecha:Date.now()}; texto('albumMensajeReal','Esperando confirmación de la TV…'); habilitarAlbumReal(); consultarAlbumReal(); }).withFailureHandler(e => { albumEnviando=false; texto('albumMensajeReal','Error: '+e.message); habilitarAlbumReal(); }).controlarAlbumTV(accion);
+    }
+    elemento('albumVistaReal').onload=function(){this.style.display=albumEstadoReal?.enLinea?'block':'none';};
+    elemento('albumVistaReal').onerror=function(){this.style.display='none';texto('albumMensajeReal','Miniatura no disponible.');};
+    document.querySelectorAll('[data-album]').forEach(b=>b.addEventListener('click',()=>enviarAlbumReal(b.dataset.album)));
+    setInterval(consultarAlbumReal,3000);
+    setInterval(habilitarAlbumReal,500);
+    consultarAlbumReal();
+
+
+let avisos10=[], comunicacionLista10=false, comunicacionOcupada10=false;
+const qrDefault10='https://mateo10loza-oss.github.io/Posada-perrona-2026/';
+function pintarAvisos10(){const lista=elemento('avLista10');lista.replaceChildren();avisos10.forEach((a,i)=>{const fila=document.createElement('div');fila.className='campo estado';const t=document.createElement('p');t.textContent=a.titulo+' · '+new Date(a.inicio).toLocaleString('es-MX',{timeZone:'America/Mexico_City'})+' · '+a.duracion+' s · '+a.repeticion;fila.append(t);const b=document.createElement('button');b.className='boton';b.textContent=a.activo?'Desactivar':'Activar';b.onclick=()=>{a.activo=!a.activo;pintarAvisos10();registrarCambio();};const d=document.createElement('button');d.className='boton';d.textContent='Eliminar';d.onclick=()=>{avisos10.splice(i,1);pintarAvisos10();registrarCambio();};fila.append(b,d);lista.append(fila);});}
+function agregarAviso10(){const titulo=valor('avTitulo10').trim(),inicio=Date.parse(valor('avFecha10')+'-06:00'),duracion=Number(valor('avDur10'));if(!titulo||!Number.isFinite(inicio)||!Number.isInteger(duracion)||duracion<5||duracion>3600||avisos10.length>=20){texto('comEstado10','Revisa título, fecha, duración y máximo de 20 anuncios.');return;}avisos10.push({titulo,subtitulo:valor('avSub10'),inicio,duracion,repeticion:valor('avRep10'),activo:true});pintarAvisos10();registrarCambio();}
+const QRLocal10=(()=>{const modules={'./QR8bitByte':function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},'./QRBitBuffer':function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},'./QRErrorCorrectLevel':function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},'./QRMaskPattern':function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},'./QRMath':function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},'./QRMode':function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},'./QRPolynomial':function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},'./QRRSBlock':function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},'./QRUtil':function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},'./index':function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,m.exports,require);}return cache[id].exports;}return require("./index");})();
+
+
+function cargarCom10(){comunicacionLista10=false;posadaAPI.run.withSuccessHandler(c=>{avisos10=c.anuncios||[];elemento('qrVisible10').checked=c.qr.visible;elemento('qrEnlace10').value=c.qr.enlace||qrDefault10;elemento('qrTamano10').value=c.qr.tamano;elemento('qrPos10').value=c.qr.posicion;elemento('emTitulo10').value=c.emergencia.titulo;elemento('emMensaje10').value=c.emergencia.mensaje;pintarAvisos10();comunicacionLista10=true;prevQR11();texto('comEstado10',c.emergencia.activa?'Emergencia activa':'Comunicación cargada');}).withFailureHandler(e=>texto('comEstado10',e.message)).obtenerComunicacionTV();}
+function guardarCom10(){if(!comunicacionLista10)return;const qr={visible:elemento('qrVisible10').checked,enlace:valor('qrEnlace10'),tamano:Number(valor('qrTamano10')),posicion:valor('qrPos10')};posadaAPI.run.withSuccessHandler(c=>{avisos10=c.anuncios;pintarAvisos10();texto('comEstado10','Comunicación guardada.');}).withFailureHandler(e=>{texto('comEstado10','Error: '+e.message);registrarCambio();}).guardarComunicacionTV({anuncios:avisos10,qr});}
+function emergencia10(activa){if(!comunicacionLista10||comunicacionOcupada10)return;if(activa&&!confirm('¿Mostrar aviso de emergencia en la TV?'))return;comunicacionOcupada10=true;posadaAPI.run.withSuccessHandler(c=>{comunicacionOcupada10=false;texto('comEstado10',c.emergencia.activa?'Emergencia guardada como activa':'Emergencia desactivada');}).withFailureHandler(e=>{comunicacionOcupada10=false;texto('comEstado10',e.message);}).guardarComunicacionTV({emergencia:{activa,titulo:valor('emTitulo10'),mensaje:valor('emMensaje10')}});}
+function prevQR11(){try{const q=new QRLocal10(-1,1);q.addData(new URL(valor('qrEnlace10')).href);q.make();const n=q.getModuleCount(),s=4,cv=elemento('qrPrev11');cv.width=cv.height=(n+8)*s;const x=cv.getContext('2d');x.fillStyle='white';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='black';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+4)*s,(r+4)*s,s,s);}catch(e){texto('qrEstado11','QR inválido: '+e.message);}}
+function guardarQR11(){if(!comunicacionLista10){texto('qrEstado11','Espera la conexión');return;}const q={visible:elemento('qrVisible10').checked,enlace:valor('qrEnlace10'),tamano:Number(valor('qrTamano10')),posicion:valor('qrPos10')};texto('qrEstado11','Enviando…');posadaAPI.run.withSuccessHandler(c=>{texto('qrEstado11',c.qr.visible?'QR activado en servidor; espera la TV':'QR desactivado');prevQR11();}).withFailureHandler(e=>texto('qrEstado11',e.message)).guardarComunicacionTV({qr:q});}
+['qrVisible10','qrEnlace10','qrTamano10','qrPos10'].forEach(id=>elemento(id).addEventListener('input',()=>{prevQR11();registrarCambio();}));
+cargarCom10();
+
+
+function destacarActual10(){const id=albumEstadoReal?.id;if(!id)return;const e=elemento('x_destacadas');e.value=[...new Set((e.value+' '+id).trim().split(/\s+/))].join(' ');registrarCambio();}
+function listaPerfil10(a){const s=elemento('perfilLista10');s.replaceChildren(...a.map(n=>new Option(n,n)));}
+function perfil10(a){if(ocupado)return;if(cambiosPendientes&&a!=='borrar'){mostrarEstado('Aplica o descarta cambios primero.','pendiente');return;}const n=a==='guardar'?valor('perfilNombre10'):valor('perfilLista10');if(!n)return;const r=posadaAPI.run.withFailureHandler(e=>mostrarEstado(e.message,'error')).withSuccessHandler(x=>{if(a==='cargar'){aplicarConfiguracion(x);mostrarEstado('Perfil aplicado.','exito');}else listaPerfil10(x);});if(a==='guardar')r.guardarPerfilV10(n);if(a==='cargar')r.cargarPerfilV10(n);if(a==='borrar'&&confirm('¿Eliminar perfil?'))r.borrarPerfilV10(n);}
+posadaAPI.run.withSuccessHandler(listaPerfil10).listarPerfilesV10();
+setInterval(()=>{const s=albumEstadoReal;texto('diag10',s?.enLinea?'TV conectada · '+s.total+' archivos · Última señal hace '+Math.round((Date.now()-s.actualizado)/1000)+' s':'TV sin señal');},2000);
+
+["videos", "videoSonido", "destacadas", "prioridad", "pantalla", "mensajePantalla", "acento", "fondo", "fuenteTV", "tituloTV", "logoTV", "relojTV", "bordesTV", "efectoTV", "intensidad", "rendimiento"].forEach(k=>elemento("x_"+k).addEventListener("input",registrarCambio));
+
+    iniciarAdmin();
+    elemento('controlDispositivo').addEventListener('change',habilitarRemotos);
+    setInterval(habilitarRemotos,500);
+    setInterval(progresoControl,1000);
+    const vol13=elemento('controlVolumen');
+    vol13.addEventListener('pointerdown',()=>ajustandoVolumen13=true);
+    window.addEventListener('pointerup',()=>ajustandoVolumen13=false);
+    window.addEventListener('pointercancel',()=>ajustandoVolumen13=false);
+    window.addEventListener('blur',()=>ajustandoVolumen13=false);
+    vol13.addEventListener('blur',()=>ajustandoVolumen13=false);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)consultarControlSpotify();});
+    window.addEventListener('focus',consultarControlSpotify);
+    document.querySelector('[data-nav="multimedia"]').addEventListener('click',()=>setTimeout(consultarControlSpotify,0));
+    setInterval(consultarControlSpotify,5000);
+    setTimeout(consultarControlSpotify,1500);
+
+
+  </script>
+
+<script>function irPanel11(k){document.querySelectorAll('[data-panel]').forEach(e=>e.hidden=e.dataset.panel!==k);document.querySelectorAll('[data-nav]').forEach(e=>e.setAttribute('aria-current',String(e.dataset.nav===k)));}irPanel11('inicio');const estado11=document.getElementById('comEstado10');new MutationObserver(()=>{document.getElementById('estadoCom11').textContent='Comunicación: '+estado11.textContent;}).observe(estado11,{childList:true,subtree:true,characterData:true});</script><script>
+const escenas12={bienvenida:['¡Bienvenidos!','Una noche para compartir y recordar','#315b43'],brindis:['¡Es hora del brindis!','Por los buenos momentos juntos','#735324'],intercambio:['¡Intercambio de regalos!','Compartamos la alegría de regalar','#742b36'],cena:['¡Hora de cenar!','Buen provecho','#805032'],fiesta:['¡Que comience la fiesta!','Disfrutemos la noche','#593578'],descanso:['Un momento de descanso','Disfruta el ambiente navideño','#59422d'],despedida:['¡Gracias por acompañarnos!','Hasta la próxima posada','#28466b'],personalizada:['Posada Perrona 2026','','#315b43']};
+const e12=id=>document.getElementById('esc'+id+'12');
+const previewTemas13={bienvenida:['#071b15','#376c43'],brindis:['#21130b','#a46d26'],intercambio:['#310d17','#a83a32'],cena:['#24170e','#936331'],fiesta:['#190d35','#9b306f'],descanso:['#101d2b','#48677c'],despedida:['#101b30','#6b759b'],personalizada:['#13171a','#806c45']}, previewAdornos13={bienvenida:'<g stroke="#d8b56e" fill="none"><path d="M0 180 Q150 10 320 0 M1280 180 Q1130 10 960 0" stroke-width="5"/><circle cx="100" cy="150" r="45"/><circle cx="1180" cy="150" r="45"/><path d="M100 0V105M1180 0V105"/></g>',brindis:'<g stroke="#f0ca80" fill="none" stroke-width="4"><path d="M70 430h130l-15 100q-50 65-100 0z M135 565v95m-55 0h110 M1080 430h130l-15 100q-50 65-100 0z M1145 565v95m-55 0h110"/></g>',intercambio:'<g stroke="#d8b56e" fill="#6d2434" stroke-width="3"><rect x="35" y="520" width="150" height="150"/><rect x="1095" y="520" width="150" height="150"/><path d="M110 520v150M35 565h150M1170 520v150M1095 565h150"/></g>',cena:'<g fill="#d8b56e"><rect x="85" y="530" width="18" height="130"/><rect x="1177" y="530" width="18" height="130"/><ellipse cx="94" cy="505" rx="10" ry="25" fill="#ffe5a0"/><ellipse cx="1186" cy="505" rx="10" ry="25" fill="#ffe5a0"/></g>',fiesta:'<g fill="#d8b56e" opacity=".6"><path d="M0 0L350 720H210L0 200Z M1280 0L930 720h140l210-520Z"/></g>',descanso:'<g fill="none" stroke="#d8b56e" stroke-width="3"><path d="M35 680V530Q100 430 165 530V680 M1115 680V530Q1180 430 1245 530V680"/><path d="M80 650Q50 610 100 560Q150 620 120 650Z M1160 650Q1130 610 1180 560Q1230 620 1200 650Z" fill="#d8b56e"/></g>',despedida:'<g fill="#afc6c8" opacity=".6"><path d="M0 690L100 440l100 250Z M110 720l110-210 110 210Z M1080 690l100-250 100 250Z M950 720l110-210 110 210Z"/></g>',personalizada:'<g fill="none" stroke="#d8b56e" stroke-width="2"><path d="M35 180V35h180 M1065 35h180v145 M35 540v145h180 M1065 685h180V540"/></g>'};
+function previewEsc12(){const v=e12('Preview'), tipo=e12('Tipo').value, p=previewTemas13[tipo]||previewTemas13.personalizada, a=Number(e12('Dark').value)/100;let f='';try{const u=new URL(e12('Fondo').value);if(u.protocol==='https:')f='url('+JSON.stringify(u.href)+')';}catch(_){}v.style.backgroundImage='linear-gradient(rgba(0,0,0,'+a+'),rgba(0,0,0,'+a+')),'+(f||'radial-gradient(ellipse at 50% 0%,'+p[1]+',transparent 65%),linear-gradient(145deg,'+p[0]+',#08090b)');v.style.backgroundSize='cover';v.style.backgroundPosition='center';let d=document.getElementById('previewDecor13');if(!d){d=document.createElement('div');d.id='previewDecor13';v.prepend(d);}d.innerHTML='<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">'+(previewAdornos13[tipo]||previewAdornos13.personalizada)+'</svg>';d.hidden=!e12('Decor').checked;e12('PT').style.color=e12('CT').value;e12('PS').style.color=e12('CS').value;e12('PT').style.fontSize=Number(e12('Size').value)+'cqw';for(const k of ['PT','PS']){e12(k).style.width='100%';e12(k).style.textAlign=e12('Align').value;}e12('PT').textContent=e12('Titulo').value;e12('PS').textContent=e12('Sub').value;e12('PText').textContent=e12('Texto').value;e12('PQ').style.display=e12('QR').checked?'flex':'none';e12('PQ').style.flexDirection=e12('Pos').value==='izquierda'?'row':'row-reverse';e12('Canvas').style.width=Math.min(24,Number(e12('Tam').value)/19.2)+'cqw';e12('Canvas').style.height='auto';try{const q=new QRLocal10(-1,1);q.addData(escEnlace12);q.make();const n=q.getModuleCount(),z=4,c=e12('Canvas');c.width=c.height=(n+8)*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*z,(r+4)*z,z,z);}catch(err){e12('Estado').textContent='No se pudo generar vista previa QR: '+err.message;}}
+let escEnlace12='https://mateo10loza-oss.github.io/Posada-perrona-2026/';
+function plantillaEsc12(){const p=escenas12[e12('Tipo').value];e12('Titulo').value=p[0];e12('Sub').value=p[1];previewEsc12();}
+function enviarEsc12(programar){const inicio=programar?new Date(e12('Inicio').value).getTime():Date.now();const duracion=Number(e12('Dur').value);if(!Number.isFinite(inicio)||(programar&&inicio<=Date.now())||!Number.isInteger(duracion)||duracion<0||duracion>86400||!e12('Titulo').value.trim()){e12('Estado').textContent='Revisa título, fecha y duración.';return;}const d={tipo:e12('Tipo').value,titulo:e12('Titulo').value,subtitulo:e12('Sub').value,inicio,duracion,qr:e12('QR').checked,qrTexto:e12('Texto').value,qrTamano:Number(e12('Tam').value),qrPosicion:e12('Pos').value,cuenta:e12('Cuenta').checked,fondoImagen:e12('Fondo').value.trim(),colorTitulo:e12('CT').value,colorSub:e12('CS').value,tamanoTitulo:Number(e12('Size').value),alineacion:e12('Align').value,oscurecer:Number(e12('Dark').value),adornos:e12('Decor').checked};e12('Estado').textContent='Enviando…';posadaAPI.run.withSuccessHandler(r=>{e12('Estado').textContent=(programar?'Programada: ':'Enviada al servidor: ')+r.titulo;}).withFailureHandler(err=>{e12('Estado').textContent=err.message;}).guardarEscenaV12(d);}
+function resetEsc13(){
+ if(!confirm('¿Restablecer los ajustes de esta plantilla? No se modificará la escena activa.'))return;
+ const valores={Fondo:'',CT:'#ffe6af',CS:'#fff4df',Size:'5.4',Align:'center',Dark:'45',Dur:'0',Inicio:'',Texto:'¡Únete a nuestro álbum y sube tus fotos!',Tam:'240',Pos:'derecha'};
+ Object.entries(valores).forEach(([k,v])=>e12(k).value=v);
+ e12('Decor').checked=true;e12('QR').checked=true;e12('Cuenta').checked=false;
+ plantillaEsc12();e12('Estado').textContent='Plantilla restablecida. Pulsa Mostrar ahora para aplicarla.';
+}
+function cerrarEsc12(){posadaAPI.run.withSuccessHandler(()=>{e12('Estado').textContent='Escena cancelada.';}).withFailureHandler(err=>{e12('Estado').textContent=err.message;}).guardarEscenaV12({activa:false});}
+e12('Tipo').addEventListener('change',plantillaEsc12);['Titulo','Sub','Texto','QR','Pos','Tam','Fondo','CT','CS','Size','Align','Dark','Decor'].forEach(k=>e12(k).addEventListener('input',previewEsc12));plantillaEsc12();posadaAPI.run.withSuccessHandler(c=>{escEnlace12=c.qr.enlace||escEnlace12;previewEsc12();}).obtenerComunicacionTV();
+
+let consultaYT131=false, arrastreYT131=false;
+const rangoYT131=document.getElementById('ytVolumen');
+rangoYT131.addEventListener('pointerdown',()=>arrastreYT131=true);
+for(const evento of ['pointerup','pointercancel','blur'])window.addEventListener(evento,()=>arrastreYT131=false);
+function tiempoYT131(v){const n=Math.max(0,Math.floor(Number(v)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+function consultarYT131(){
+ if(consultaYT131||document.hidden||document.querySelector('[data-panel="multimedia"]').hidden)return;
+ if(configuracionGuardada?.modoMultimedia!=='youtube')return;
+ consultaYT131=true;
+ posadaAPI.run.withSuccessHandler(d=>{
+ consultaYT131=false;const p=elemento('ytProgreso131');
+ if(!d?.enLinea){texto('ytEstado131','Sin señal reciente de YouTube');texto('ytTiempo131','—');texto('ytDetalle131','');p.value=0;return;}
+ texto('ytEstado131',({'-1':'Sin iniciar',0:'Finalizado',1:'Reproduciendo',2:'Pausado',3:'Cargando',5:'Preparado'})[d.estado]||'Estado desconocido');
+ texto('ytTiempo131',tiempoYT131(d.tiempo)+' / '+tiempoYT131(d.duracion));p.max=Math.max(1,d.duracion);p.value=Math.min(p.max,d.tiempo);
+ texto('ytDetalle131',(d.silencio?'Silenciado':'Sonido activo')+' · Video: '+(d.videoId||'—')+' · Señal: '+new Date(d.actualizado).toLocaleTimeString());
+ if(!arrastreYT131&&document.activeElement!==rangoYT131&&!ordenYT&&Date.now()>=esperaYT){rangoYT131.value=d.volumen;texto('ytVolumenTexto',Math.round(d.volumen)+'%');}
+ }).withFailureHandler(e=>{consultaYT131=false;texto('ytEstado131','Error de consulta: '+e.message);texto('ytTiempo131','—');texto('ytDetalle131','');elemento('ytProgreso131').value=0;}).obtenerEstadoYoutube131();
+}
+setInterval(consultarYT131,5000);
+window.addEventListener('focus',consultarYT131);
+document.addEventListener('visibilitychange',consultarYT131);
+document.querySelector('[data-nav="multimedia"]').addEventListener('click',()=>setTimeout(consultarYT131,0));
+</script></body>
+
+</html>
