@@ -162,9 +162,14 @@ input {
   filter: brightness(1.12);
 }
 
-.boton:disabled {
+button:disabled {
   opacity: .5;
   cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 4px;
 }
 
 .mensaje {
@@ -200,48 +205,118 @@ input {
   margin-top: 20px;
 }
 
-.opcion {
-  display: block;
-  width: 100%;
-  padding: 22px;
-  margin-top: 14px;
-  background: #242424;
-  border: 1px solid #444;
-  border-radius: 14px;
-  color: white;
-  text-align: left;
-}
-
-.opcion:disabled {
-  opacity: .65;
-  cursor: not-allowed;
-}
-
-.opcion strong {
-  display: block;
-  font-size: 17px;
-  margin-bottom: 7px;
-}
-
-.opcion span {
-  color: #aaa;
-  font-size: 12px;
-}
-
 .sesion {
   color: var(--verde);
   background: #4ade8010;
   border: 1px solid #4ade8033;
-  border-radius: 10px;
-  padding: 14px;
+  border-radius: 12px;
+  padding: 15px;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+/* MENU PRINCIPAL */
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 20px 16px;
+  margin-top: 15px;
+  background: #242424;
+  border: 1px solid #d8b56e55;
+  border-radius: 14px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.opcion:hover {
+  background: #d8b56e12;
+  border-color: var(--oro);
+  transform: translateY(-2px);
+}
+
+.opcion:active {
+  transform: translateY(0);
+}
+
+.opcion-icono {
+  font-size: 29px;
+  flex-shrink: 0;
+}
+
+.opcion-contenido {
+  flex: 1;
+}
+
+.opcion strong {
+  display: block;
+  color: var(--oro);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.opcion small {
+  display: block;
+  color: #aaaaaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.flecha {
+  color: var(--oro);
+  font-size: 21px;
+}
+
+.opcion-secundaria {
+  padding: 15px;
+  border-color: #444444;
+}
+
+.opcion-secundaria strong {
+  font-size: 14px;
+  color: #dddddd;
+  margin: 0;
+}
+
+.opcion-secundaria .opcion-icono {
+  font-size: 20px;
+}
+
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.acciones .boton {
+  margin-top: 0;
+  font-size: 12px;
+  padding: 13px 8px;
+}
+
+.verificar {
+  background: #282828;
+  color: var(--oro);
+  border: 1px solid #d8b56e44;
 }
 
 .salir {
   background: transparent;
   color: var(--rojo);
   border: 1px solid #f8717144;
+}
+
+.nota {
+  text-align: center;
+  font-size: 11px;
+  color: #999999;
+  line-height: 1.6;
+  margin-top: 18px;
 }
 
 footer {
@@ -252,6 +327,11 @@ footer {
 }
 
 @media (max-width: 480px) {
+
+  body {
+    padding: 15px;
+  }
+
   .panel {
     padding: 25px;
   }
@@ -259,13 +339,16 @@ footer {
   h1 {
     font-size: 24px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   * {
     animation: none !important;
     transition: none !important;
   }
+
 }
 
 </style>
@@ -276,36 +359,51 @@ footer {
 <main class="panel">
 
   <header class="encabezado">
+
     <div class="logo">🎄</div>
+
     <h1>Posada Perrona TV</h1>
+
     <p class="subtitulo">
       2026 · Centro de control
     </p>
+
   </header>
 
   <div class="separador"></div>
 
+
   <!-- VERIFICACION INICIAL -->
 
   <section id="cargando">
+
     <div class="seguridad">
+
       <h2>Verificando sesión...</h2>
+
       <p class="subtitulo">
         Comprobando acceso al servidor.
       </p>
+
     </div>
+
   </section>
+
 
   <!-- INICIO DE SESION -->
 
   <section id="login" hidden>
 
     <div class="seguridad">
+
       <div class="icono">🔐</div>
+
       <h2>Acceso privado</h2>
+
       <p class="subtitulo">
         Introduce tu contraseña para continuar.
       </p>
+
     </div>
 
     <form id="formLogin">
@@ -359,38 +457,114 @@ footer {
 
   </section>
 
+
   <!-- MENU PRINCIPAL -->
 
   <section id="menu" hidden>
 
     <div class="sesion">
+
       ● Sesión de administrador activa
+
       <br>
+
       <span id="expiracion"></span>
+
     </div>
 
-    <button class="opcion" disabled>
-      <strong>⚙️ Administrador</strong>
-      <span>
-        Control multimedia, escenas y configuración.
-        Migración pendiente.
-      </span>
-    </button>
 
-    <button class="opcion" disabled>
-      <strong>📺 Modo televisión</strong>
-      <span>
-        Pantalla multimedia de la posada.
-        Migración pendiente.
-      </span>
-    </button>
+    <!-- ADMINISTRADOR -->
 
     <button
-      class="boton"
-      id="verificarSesion"
+      type="button"
+      class="opcion"
+      id="abrirAdmin"
     >
-      Comprobar sesión
+
+      <span class="opcion-icono">⚙️</span>
+
+      <span class="opcion-contenido">
+
+        <strong>Administrador</strong>
+
+        <small>
+          Control multimedia, galerías, escenas
+          y configuración.
+        </small>
+
+      </span>
+
+      <span class="flecha">›</span>
+
     </button>
+
+
+    <!-- TELEVISION -->
+
+    <button
+      type="button"
+      class="opcion"
+      id="abrirTV"
+    >
+
+      <span class="opcion-icono">📺</span>
+
+      <span class="opcion-contenido">
+
+        <strong>Modo televisión</strong>
+
+        <small>
+          Abrir la pantalla de la posada
+          en una ventana independiente.
+        </small>
+
+      </span>
+
+      <span class="flecha">↗</span>
+
+    </button>
+
+
+    <!-- DIAGNOSTICO -->
+
+    <button
+      type="button"
+      class="opcion opcion-secundaria"
+      id="abrirDiagnostico"
+    >
+
+      <span class="opcion-icono">📊</span>
+
+      <span class="opcion-contenido">
+
+        <strong>Diagnóstico del sistema</strong>
+
+      </span>
+
+      <span class="flecha">›</span>
+
+    </button>
+
+
+    <!-- ACCIONES -->
+
+    <div class="acciones">
+
+      <button
+        class="boton verificar"
+        id="verificarSesion"
+      >
+        Comprobar sesión
+      </button>
+
+      <button
+        class="boton salir"
+        id="cerrarSesion"
+      >
+        Cerrar sesión
+      </button>
+
+    </div>
 
     <div
       id="mensajeMenu"
@@ -399,17 +573,20 @@ footer {
       hidden
     ></div>
 
-    <button
-      class="boton salir"
-      id="cerrarSesion"
-    >
-      Cerrar sesión
-    </button>
+    <p class="nota">
+
+      Para utilizar una televisión externa,
+      abre el modo televisión, mueve su ventana
+      a la segunda pantalla y presiona F11.
+
+    </p>
 
   </section>
 
   <footer>
+
     Posada Perrona 2026 · V2.0
+
   </footer>
 
 </main>
@@ -427,63 +604,111 @@ const $ = id => document.getElementById(id);
 
 let temporizadorSesion = null;
 
+let ventanaTV = null;
+
+let generacionSesion = 0;
+
+
+/*************************************************
+ * INTERFAZ
+ *************************************************/
+
 function mostrarPantalla(nombre) {
+
   ["cargando", "login", "menu"].forEach(id => {
+
     $(id).hidden = id !== nombre;
+
   });
+
 }
 
 function mensaje(id, texto, tipo) {
+
   const elemento = $(id);
 
   elemento.textContent = texto;
+
   elemento.className = "mensaje " + tipo;
+
   elemento.hidden = false;
+
 }
 
 function limpiarMensaje(id) {
+
   $(id).hidden = true;
+
   $(id).textContent = "";
+
 }
 
 function obtenerToken() {
+
   return sessionStorage.getItem(CLAVE_SESION);
+
 }
+
+
+/*************************************************
+ * CONEXION CON CLOUDFLARE
+ *************************************************/
 
 async function solicitar(ruta, opciones = {}) {
 
   const controlador = new AbortController();
 
   const tiempo = setTimeout(() => {
+
     controlador.abort();
+
   }, 15000);
 
   try {
 
     const respuesta = await fetch(API + ruta, {
+
       ...opciones,
+
       cache: "no-store",
+
       credentials: "omit",
+
       redirect: "error",
+
       signal: controlador.signal
+
     });
 
     const datos = await respuesta.json();
 
     return {
+
       status: respuesta.status,
+
       datos: datos
+
     };
 
   } finally {
+
     clearTimeout(tiempo);
+
   }
 
 }
 
+
+/*************************************************
+ * GESTION DE SESION
+ *************************************************/
+
 function mostrarLogin() {
+
   clearTimeout(temporizadorSesion);
+
   mostrarPantalla("login");
+
 }
 
 function mostrarMenu(datos) {
@@ -493,7 +718,9 @@ function mostrarMenu(datos) {
   const fecha = new Date(datos.expiracion);
 
   $("expiracion").textContent =
+
     "Válida hasta: " +
+
     fecha.toLocaleString("es-MX");
 
   mostrarPantalla("menu");
@@ -501,7 +728,9 @@ function mostrarMenu(datos) {
   clearTimeout(temporizadorSesion);
 
   temporizadorSesion = setTimeout(() => {
+
     finalizarSesion("Tu sesión ha expirado.");
+
   }, Math.max(0, datos.expiracion - Date.now()));
 
 }
@@ -510,69 +739,121 @@ async function comprobarSesion(manual = false) {
 
   const token = obtenerToken();
 
+  const generacion = generacionSesion;
+
   if (!token) {
+
     mostrarLogin();
+
     return false;
+
   }
 
   try {
 
     const resultado = await solicitar("/sesion", {
+
       method: "GET",
+
       headers: {
+
         "Authorization": "Bearer " + token
+
       }
+
     });
 
     if (
+      generacion !== generacionSesion ||
+      obtenerToken() !== token
+    ) {
+
+      return false;
+
+    }
+
+    if (
+
       resultado.status === 200 &&
+
       resultado.datos.ok === true &&
+
       resultado.datos.autenticado === true &&
+
       resultado.datos.rol === "admin" &&
+
       Number.isFinite(resultado.datos.expiracion) &&
+
       resultado.datos.expiracion > Date.now()
+
     ) {
 
       mostrarMenu(resultado.datos);
 
       if (manual) {
+
         mensaje(
+
           "mensajeMenu",
+
           "Sesión verificada correctamente.",
+
           "correcto"
+
         );
+
       }
 
       return true;
+
     }
 
     if (resultado.status === 401) {
+
       finalizarSesion(
         "Sesión inválida o expirada."
       );
+
       return false;
+
     }
 
     throw new Error("No se pudo validar la sesión");
 
   } catch {
 
+    if (generacion !== generacionSesion) {
+      return false;
+    }
+
     mostrarLogin();
 
     mensaje(
+
       "mensajeLogin",
+
       "No fue posible comprobar la sesión. " +
       "Intenta nuevamente.",
+
       "error"
+
     );
 
     return false;
+
   }
 
 }
 
+
+/*************************************************
+ * INICIO DE SESION
+ *************************************************/
+
 $("formLogin").addEventListener(
+
   "submit",
+
   async evento => {
 
     evento.preventDefault();
@@ -586,19 +867,28 @@ $("formLogin").addEventListener(
     }
 
     $("botonLogin").disabled = true;
+
     $("botonLogin").textContent =
       "Verificando acceso...";
 
     try {
 
       const resultado = await solicitar("/login", {
+
         method: "POST",
+
         headers: {
+
           "Content-Type": "application/json"
+
         },
+
         body: JSON.stringify({
+
           password: password
+
         })
+
       });
 
       $("password").value = "";
@@ -606,47 +896,73 @@ $("formLogin").addEventListener(
       if (resultado.status === 429) {
 
         mensaje(
+
           "mensajeLogin",
+
           "Demasiados intentos. Espera un minuto.",
+
           "error"
+
         );
 
         return;
+
       }
 
       if (resultado.status === 401) {
 
         mensaje(
+
           "mensajeLogin",
+
           "Contraseña incorrecta.",
+
           "error"
+
         );
 
         return;
+
       }
 
       if (resultado.status === 503) {
 
         mensaje(
+
           "mensajeLogin",
+
           "Servicio temporalmente no disponible.",
+
           "error"
+
         );
 
         return;
+
       }
 
       if (
+
         resultado.status !== 200 ||
+
         resultado.datos.ok !== true ||
+
         typeof resultado.datos.token !== "string"
+
       ) {
+
         throw new Error("Respuesta inválida");
+
       }
 
+      generacionSesion++;
+
       sessionStorage.setItem(
+
         CLAVE_SESION,
+
         resultado.datos.token
+
       );
 
       await comprobarSesion();
@@ -654,87 +970,340 @@ $("formLogin").addEventListener(
     } catch {
 
       mensaje(
+
         "mensajeLogin",
+
         "No fue posible conectar con el servidor.",
+
         "error"
+
       );
 
     } finally {
 
       $("password").value = "";
+
       $("botonLogin").disabled = false;
-      $("botonLogin").textContent = "Iniciar sesión";
+
+      $("botonLogin").textContent =
+        "Iniciar sesión";
 
     }
 
   }
+
 );
 
+
+/*************************************************
+ * MOSTRAR CONTRASENA
+ *************************************************/
+
 $("mostrarPassword").addEventListener(
+
   "click",
+
   () => {
 
     const campo = $("password");
+
     const visible = campo.type === "text";
 
-    campo.type = visible ? "password" : "text";
+    campo.type = visible
+      ? "password"
+      : "text";
 
     $("mostrarPassword").textContent =
+
       visible ? "Mostrar" : "Ocultar";
 
     $("mostrarPassword").setAttribute(
+
       "aria-label",
+
       visible
         ? "Mostrar contraseña"
         : "Ocultar contraseña"
+
     );
 
   }
+
 );
 
+
+/*************************************************
+ * ABRIR ADMINISTRADOR
+ *************************************************/
+
+$("abrirAdmin").addEventListener(
+
+  "click",
+
+  () => {
+
+    if (!obtenerToken()) {
+
+      finalizarSesion(
+        "Debes iniciar sesión."
+      );
+
+      return;
+
+    }
+
+    window.location.href = "./admin.html";
+
+  }
+
+);
+
+
+/*************************************************
+ * ABRIR TELEVISION
+ *************************************************/
+
+$("abrirTV").addEventListener(
+
+  "click",
+
+  () => {
+
+    const token = obtenerToken();
+
+    if (!token) {
+
+      finalizarSesion(
+        "Debes iniciar sesión."
+      );
+
+      return;
+
+    }
+
+    try {
+
+      if (ventanaTV && !ventanaTV.closed) {
+
+        ventanaTV.focus();
+
+        mensaje(
+
+          "mensajeMenu",
+
+          "La ventana de televisión ya está abierta.",
+
+          "correcto"
+
+        );
+
+        return;
+
+      }
+
+      ventanaTV = window.open(
+
+        "about:blank",
+
+        "_blank",
+
+        "popup=yes,width=1280,height=720"
+
+      );
+
+      if (!ventanaTV) {
+
+        throw new Error("Ventana bloqueada");
+
+      }
+
+      ventanaTV.sessionStorage.setItem(
+
+        CLAVE_SESION,
+
+        token
+
+      );
+
+      ventanaTV.opener = null;
+
+      ventanaTV.location.replace(
+
+        new URL(
+          "./tv.html",
+          window.location.href
+        ).href
+
+      );
+
+      mensaje(
+
+        "mensajeMenu",
+
+        "Televisión abierta. Mueve su ventana " +
+        "a la pantalla externa y presiona F11.",
+
+        "correcto"
+
+      );
+
+    } catch {
+
+      if (ventanaTV && !ventanaTV.closed) {
+
+        ventanaTV.close();
+
+      }
+
+      ventanaTV = null;
+
+      mensaje(
+
+        "mensajeMenu",
+
+        "No se pudo abrir la televisión. " +
+        "Permite las ventanas emergentes " +
+        "en tu navegador e intenta nuevamente.",
+
+        "error"
+
+      );
+
+    }
+
+  }
+
+);
+
+
+/*************************************************
+ * DIAGNOSTICO
+ *************************************************/
+
+$("abrirDiagnostico").addEventListener(
+
+  "click",
+
+  () => {
+
+    if (!obtenerToken()) {
+
+      finalizarSesion(
+        "Debes iniciar sesión."
+      );
+
+      return;
+
+    }
+
+    window.location.href =
+      "./diagnostico.html";
+
+  }
+
+);
+
+
+/*************************************************
+ * CERRAR SESION
+ *************************************************/
+
 function finalizarSesion(texto) {
+
+  generacionSesion++;
 
   sessionStorage.removeItem(CLAVE_SESION);
 
   clearTimeout(temporizadorSesion);
 
+  if (ventanaTV && !ventanaTV.closed) {
+
+    try {
+
+      ventanaTV.sessionStorage.removeItem(
+        CLAVE_SESION
+      );
+
+      ventanaTV.close();
+
+    } catch {
+
+      // La ventana puede haber cambiado de origen.
+
+    }
+
+  }
+
+  ventanaTV = null;
+
   $("password").value = "";
+
   $("password").type = "password";
-  $("mostrarPassword").textContent = "Mostrar";
+
+  $("mostrarPassword").textContent =
+    "Mostrar";
+
   $("mostrarPassword").setAttribute(
+
     "aria-label",
+
     "Mostrar contraseña"
+
   );
 
   mostrarLogin();
 
   mensaje(
+
     "mensajeLogin",
+
     texto || "Sesión cerrada correctamente.",
+
     "info"
+
   );
 
 }
 
 $("cerrarSesion").addEventListener(
+
   "click",
+
   () => finalizarSesion()
+
 );
 
+
+/*************************************************
+ * COMPROBAR SESION MANUALMENTE
+ *************************************************/
+
 $("verificarSesion").addEventListener(
+
   "click",
+
   async () => {
 
     $("verificarSesion").disabled = true;
 
     try {
+
       await comprobarSesion(true);
+
     } finally {
+
       $("verificarSesion").disabled = false;
+
     }
 
   }
+
 );
+
+
+/*************************************************
+ * INICIALIZACION
+ *************************************************/
 
 comprobarSesion();
 
